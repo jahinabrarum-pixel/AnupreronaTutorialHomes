@@ -1,0 +1,6 @@
+{
+  "name": "Anupreorna Tutorial Homes",
+  "description": "অনুপ্রেরণা টিউটোরিয়াল হোমস — ষষ্ঠ থেকে দশম শ্রেণির শিক্ষার্থীদের জন্য মানসম্মত শিক্ষা, রুটিন, নোটিশ, স্টাডি ম্যাটেরিয়ালস ও সম্পূর্ণ অ্যাডমিন ড্যাশবোর্ড।",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,326 @@
+{
+  "entities": {
+    "SiteSettings": {
+      "title": "SiteSettings",
+      "description": "Global institution settings and SEO metadata managed by admins.",
+      "type": "object",
+      "properties": {
+        "institutionName": { "type": "string", "maxLength": 120 },
+        "englishName": { "type": "string", "maxLength": 120 },
+        "logoUrl": { "type": "string", "maxLength": 1000 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "whatsapp": { "type": "string", "maxLength": 30 },
+        "address": { "type": "string", "maxLength": 300 },
+        "facebookUrl": { "type": "string", "maxLength": 1000 },
+        "email": { "type": "string", "maxLength": 120 },
+        "footerText": { "type": "string", "maxLength": 400 },
+        "seoTitle": { "type": "string", "maxLength": 160 },
+        "seoDescription": { "type": "string", "maxLength": 320 },
+        "mapsUrl": { "type": "string", "maxLength": 1000 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["institutionName", "englishName", "phone", "whatsapp", "address"]
+    },
+    "HomepageConfig": {
+      "title": "HomepageConfig",
+      "description": "Editable homepage hero copy, quick info, why choose us items, and section visibility flags.",
+      "type": "object",
+      "properties": {
+        "heroHeadline": { "type": "string", "maxLength": 200 },
+        "heroTagline": { "type": "string", "maxLength": 160 },
+        "heroDescription": { "type": "string", "maxLength": 600 },
+        "heroImageUrl": { "type": "string", "maxLength": 1000 },
+        "primaryButtonText": { "type": "string", "maxLength": 60 },
+        "secondaryButtonText": { "type": "string", "maxLength": 60 },
+        "quickInfo": { "type": "array" },
+        "whyChooseUs": { "type": "array" },
+        "sections": { "type": "object" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["heroHeadline", "heroTagline", "heroDescription"]
+    },
+    "AboutContent": {
+      "title": "AboutContent",
+      "description": "Institution introduction, mission, vision, teaching approach, and photo.",
+      "type": "object",
+      "properties": {
+        "introduction": { "type": "string", "maxLength": 2000 },
+        "mission": { "type": "string", "maxLength": 1200 },
+        "vision": { "type": "string", "maxLength": 1200 },
+        "teachingApproach": { "type": "string", "maxLength": 2000 },
+        "imageUrl": { "type": "string", "maxLength": 1000 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["introduction", "mission", "vision", "teachingApproach"]
+    },
+    "AcademicClass": {
+      "title": "AcademicClass",
+      "description": "Class 6 to Class 10 profile managed from the Admin Dashboard.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 80 },
+        "banglaName": { "type": "string", "maxLength": 80 },
+        "level": { "type": "string", "enum": ["6", "7", "8", "9", "10"] },
+        "description": { "type": "string", "maxLength": 600 },
+        "popupIntro": { "type": "string", "maxLength": 1500 },
+        "examInfo": { "type": "string", "maxLength": 1000 },
+        "imageUrl": { "type": "string", "maxLength": 1000 },
+        "subjects": { "type": "array" },
+        "teacherIds": { "type": "array" },
+        "published": { "type": "boolean" },
+        "order": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "banglaName", "description", "published", "order"]
+    },
+    "Teacher": {
+      "title": "Teacher",
+      "description": "Teacher profile with photo stored in Firebase Storage.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 120 },
+        "subject": { "type": "string", "maxLength": 120 },
+        "qualification": { "type": "string", "maxLength": 200 },
+        "experience": { "type": "string", "maxLength": 120 },
+        "shortIntro": { "type": "string", "maxLength": 400 },
+        "biography": { "type": "string", "maxLength": 2000 },
+        "photoUrl": { "type": "string", "maxLength": 1000 },
+        "classIds": { "type": "array" },
+        "published": { "type": "boolean" },
+        "order": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "subject", "published", "order"]
+    },
+    "RoutineEntry": {
+      "title": "RoutineEntry",
+      "description": "Weekly timetable entry for Class 6–10.",
+      "type": "object",
+      "properties": {
+        "classId": { "type": "string", "maxLength": 128 },
+        "className": { "type": "string", "maxLength": 80 },
+        "day": { "type": "string", "maxLength": 40 },
+        "subject": { "type": "string", "maxLength": 120 },
+        "startTime": { "type": "string", "maxLength": 30 },
+        "endTime": { "type": "string", "maxLength": 30 },
+        "teacherName": { "type": "string", "maxLength": 120 },
+        "room": { "type": "string", "maxLength": 60 },
+        "pdfUrl": { "type": "string", "maxLength": 1000 },
+        "published": { "type": "boolean" },
+        "order": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["classId", "day", "subject", "startTime", "endTime", "published"]
+    },
+    "ExamAnnouncement": {
+      "title": "ExamAnnouncement",
+      "description": "Public examination announcements without exposing private student records.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 200 },
+        "classId": { "type": "string", "maxLength": 128 },
+        "className": { "type": "string", "maxLength": 80 },
+        "examDate": { "type": "string", "maxLength": 40 },
+        "description": { "type": "string", "maxLength": 2000 },
+        "attachmentUrl": { "type": "string", "maxLength": 1000 },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "description", "published"]
+    },
+    "ResultDocument": {
+      "title": "ResultDocument",
+      "description": "Explicitly approved public result announcement or summary document.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 200 },
+        "classId": { "type": "string", "maxLength": 128 },
+        "className": { "type": "string", "maxLength": 80 },
+        "examTerm": { "type": "string", "maxLength": 120 },
+        "summary": { "type": "string", "maxLength": 1500 },
+        "fileUrl": { "type": "string", "maxLength": 1000 },
+        "publicationDate": { "type": "string", "maxLength": 40 },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "published", "publicationDate"]
+    },
+    "Notice": {
+      "title": "Notice",
+      "description": "Official institution notices by category.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 220 },
+        "description": { "type": "string", "maxLength": 3000 },
+        "category": { "type": "string", "enum": ["Admission Notice", "Examination Notice", "Class Notice", "General Notice"] },
+        "attachmentUrl": { "type": "string", "maxLength": 1000 },
+        "publicationDate": { "type": "string", "maxLength": 40 },
+        "pinned": { "type": "boolean" },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "description", "category", "publicationDate", "pinned", "published"]
+    },
+    "StudyMaterial": {
+      "title": "StudyMaterial",
+      "description": "Downloadable study materials, suggestions, and model test papers.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 200 },
+        "description": { "type": "string", "maxLength": 1200 },
+        "classId": { "type": "string", "maxLength": 128 },
+        "className": { "type": "string", "maxLength": 80 },
+        "subject": { "type": "string", "maxLength": 120 },
+        "category": { "type": "string", "enum": ["PDF Notes", "Chapter-wise Suggestions", "Practice Questions", "Model Test Papers", "Learning Resources"] },
+        "fileUrl": { "type": "string", "maxLength": 1000 },
+        "coverImageUrl": { "type": "string", "maxLength": 1000 },
+        "publicationDate": { "type": "string", "maxLength": 40 },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "classId", "subject", "category", "published"]
+    },
+    "GalleryItem": {
+      "title": "GalleryItem",
+      "description": "Approved campus and student gallery photos.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 160 },
+        "caption": { "type": "string", "maxLength": 600 },
+        "imageUrl": { "type": "string", "maxLength": 1000 },
+        "category": { "type": "string", "maxLength": 80 },
+        "published": { "type": "boolean" },
+        "order": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "imageUrl", "published", "order"]
+    },
+    "Testimonial": {
+      "title": "Testimonial",
+      "description": "Approved testimonials from real students or guardians.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 120 },
+        "role": { "type": "string", "maxLength": 120 },
+        "quote": { "type": "string", "maxLength": 1200 },
+        "photoUrl": { "type": "string", "maxLength": 1000 },
+        "published": { "type": "boolean" },
+        "order": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "quote", "published"]
+    },
+    "FaqItem": {
+      "title": "FaqItem",
+      "description": "Frequently asked questions displayed as an accordion.",
+      "type": "object",
+      "properties": {
+        "question": { "type": "string", "maxLength": 300 },
+        "answer": { "type": "string", "maxLength": 2000 },
+        "order": { "type": "number" },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["question", "answer", "order", "published"]
+    },
+    "AdmissionInquiry": {
+      "title": "AdmissionInquiry",
+      "description": "Private admission inquiry records readable only by authorized admins.",
+      "type": "object",
+      "properties": {
+        "studentName": { "type": "string", "maxLength": 120 },
+        "guardianName": { "type": "string", "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "className": { "type": "string", "maxLength": 40 },
+        "address": { "type": "string", "maxLength": 300 },
+        "message": { "type": "string", "maxLength": 1500 },
+        "status": { "type": "string", "enum": ["pending", "contacted", "completed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentName", "guardianName", "phone", "className", "address", "status"]
+    },
+    "ContactMessage": {
+      "title": "ContactMessage",
+      "description": "Private contact messages readable only by authorized admins.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "message": { "type": "string", "maxLength": 2000 },
+        "status": { "type": "string", "enum": ["unread", "read", "replied"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "phone", "message", "status"]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Trusted allowlist of authorized admin user UIDs.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "maxLength": 160 },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "role": { "type": "string", "enum": ["admin"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "role"]
+    },
+    "ActivityLog": {
+      "title": "ActivityLog",
+      "description": "Recent administrative actions logged inside Firestore.",
+      "type": "object",
+      "properties": {
+        "action": { "type": "string", "maxLength": 160 },
+        "entityType": { "type": "string", "maxLength": 80 },
+        "entityTitle": { "type": "string", "maxLength": 200 },
+        "actorEmail": { "type": "string", "maxLength": 160 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["action", "entityType", "actorEmail"]
+    },
+    "MediaAsset": {
+      "title": "MediaAsset",
+      "description": "Compressed image asset stored in Firestore when Firebase Storage is unavailable.",
+      "type": "object",
+      "properties": {
+        "folder": { "type": "string", "maxLength": 40 },
+        "fileName": { "type": "string", "maxLength": 120 },
+        "contentType": { "type": "string", "enum": ["image/jpeg", "image/png", "image/webp"] },
+        "dataUrl": { "type": "string", "maxLength": 450000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["folder", "fileName", "contentType", "dataUrl"]
+    }
+  },
+  "firestore": {
+    "/siteSettings/{settingId}": { "schema": { "$ref": "#/entities/SiteSettings" }, "description": "Global site configuration document." },
+    "/homepage/{docId}": { "schema": { "$ref": "#/entities/HomepageConfig" }, "description": "Homepage hero, highlights, and section visibility config." },
+    "/about/{docId}": { "schema": { "$ref": "#/entities/AboutContent" }, "description": "About page content document." },
+    "/classes/{classId}": { "schema": { "$ref": "#/entities/AcademicClass" }, "description": "Supported academic classes (6–10)." },
+    "/teachers/{teacherId}": { "schema": { "$ref": "#/entities/Teacher" }, "description": "Teacher profiles." },
+    "/routines/{routineId}": { "schema": { "$ref": "#/entities/RoutineEntry" }, "description": "Weekly class routine entries." },
+    "/exams/{examId}": { "schema": { "$ref": "#/entities/ExamAnnouncement" }, "description": "Public exam announcements." },
+    "/results/{resultId}": { "schema": { "$ref": "#/entities/ResultDocument" }, "description": "Approved public result documents." },
+    "/notices/{noticeId}": { "schema": { "$ref": "#/entities/Notice" }, "description": "Institution notice board items." },
+    "/studyMaterials/{materialId}": { "schema": { "$ref": "#/entities/StudyMaterial" }, "description": "Class 6–10 study materials." },
+    "/gallery/{galleryId}": { "schema": { "$ref": "#/entities/GalleryItem" }, "description": "Institution photo gallery items." },
+    "/testimonials/{testimonialId}": { "schema": { "$ref": "#/entities/Testimonial" }, "description": "Approved testimonials." },
+    "/faqs/{faqId}": { "schema": { "$ref": "#/entities/FaqItem" }, "description": "Frequently asked questions." },
+    "/admissionInquiries/{inquiryId}": { "schema": { "$ref": "#/entities/AdmissionInquiry" }, "description": "Private admission inquiries." },
+    "/contactMessages/{messageId}": { "schema": { "$ref": "#/entities/ContactMessage" }, "description": "Private contact messages." },
+    "/admins/{adminId}": { "schema": { "$ref": "#/entities/AdminUser" }, "description": "Authorized admin UID registry." },
+    "/activityLogs/{logId}": { "schema": { "$ref": "#/entities/ActivityLog" }, "description": "Admin dashboard activity log." },
+    "/mediaAssets/{assetId}": { "schema": { "$ref": "#/entities/MediaAsset" }, "description": "Compressed image fallback store." }
+  }
+}

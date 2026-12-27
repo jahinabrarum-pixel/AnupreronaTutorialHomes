@@ -1,0 +1,79 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+    function isAdmin() {
+      return isSignedIn() && (
+        (request.auth.token.email == 'abrarjahin702@gmail.com' && request.auth.token.email_verified == true) ||
+        firestore.exists(/databases/ai-studio-fdee592c-0426-42c8-8748-d3c7c2d0eecb/documents/admins/$(request.auth.uid))
+      );
+    }
+    function isValidImage() {
+      return request.resource.size <= 5 * 1024 * 1024 &&
+        request.resource.contentType.matches('image/(jpeg|png|webp|gif)');
+    }
+    function isValidDocOrImage() {
+      return request.resource.size <= 15 * 1024 * 1024 && (
+        request.resource.contentType == 'application/pdf' ||
+        request.resource.contentType.matches('image/(jpeg|png|webp|gif)')
+      );
+    }
+
+    match /logo/{fileName} {
+      allow read: if true;
+      allow write: if isAdmin() && isValidImage();
+      allow delete: if isAdmin();
+    }
+    match /teachers/{fileName} {
+      allow read: if true;
+      allow write: if isAdmin() && isValidImage();
+      allow delete: if isAdmin();
+    }
+    match /classes/{fileName} {
+      allow read: if true;
+      allow write: if isAdmin() && isValidImage();
+      allow delete: if isAdmin();
+    }
+    match /gallery/{fileName} {
+      allow read: if true;
+      allow write: if isAdmin() && isValidImage();
+      allow delete: if isAdmin();
+    }
+    match /testimonials/{fileName} {
+      allow read: if true;
+      allow write: if isAdmin() && isValidImage();
+      allow delete: if isAdmin();
+    }
+    match /study-materials/{fileName} {
+      allow read: if true;
+      allow write: if isAdmin() && isValidDocOrImage();
+      allow delete: if isAdmin();
+    }
+    match /notices/{fileName} {
+      allow read: if true;
+      allow write: if isAdmin() && isValidDocOrImage();
+      allow delete: if isAdmin();
+    }
+    match /routine/{fileName} {
+      allow read: if true;
+      allow write: if isAdmin() && isValidDocOrImage();
+      allow delete: if isAdmin();
+    }
+    match /results/{fileName} {
+      allow read: if true;
+      allow write: if isAdmin() && isValidDocOrImage();
+      allow delete: if isAdmin();
+    }
+    match /about/{fileName} {
+      allow read: if true;
+      allow write: if isAdmin() && isValidImage();
+      allow delete: if isAdmin();
+    }
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}
