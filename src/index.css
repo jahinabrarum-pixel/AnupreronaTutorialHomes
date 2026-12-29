@@ -1,21 +1,39 @@
 @import "tailwindcss";
 
 @theme {
-  --color-navy: #102A56;
-  --color-deep-navy: #0B1D3A;
-  --color-sky-brand: #42B9F5;
-  --color-sky-soft: #EAF6FF;
-  --color-canvas: #F7FAFE;
+  --color-navy: #17345f;
+  --color-deep-navy: #102747;
+  --color-sky-brand: #62b9e8;
+  --color-sky-soft: #e8f4fc;
+  --color-canvas: #edf3f9;
   --font-sans: "Hind Siliguri", "Poppins", system-ui, -apple-system, sans-serif;
   --font-display: "Poppins", "Hind Siliguri", system-ui, -apple-system, sans-serif;
 }
 
 @layer base {
+  :root {
+    color-scheme: light;
+    --clay-bg: #edf3f9;
+    --clay-surface: #edf3f9;
+    --clay-ink: #17345f;
+    --clay-muted: #61748f;
+    --clay-blue: #3d83bd;
+    --clay-shadow:
+      9px 9px 22px rgba(163, 179, 199, .42),
+      -9px -9px 22px rgba(255, 255, 255, .94);
+    --clay-shadow-sm:
+      5px 5px 13px rgba(163, 179, 199, .36),
+      -5px -5px 13px rgba(255, 255, 255, .9);
+    --clay-inset:
+      inset 4px 4px 9px rgba(163, 179, 199, .32),
+      inset -4px -4px 9px rgba(255, 255, 255, .92);
+  }
+
   html {
     scroll-behavior: smooth;
     font-family: "Hind Siliguri", "Poppins", system-ui, -apple-system, sans-serif;
-    background-color: #F7FAFE;
-    color: #102A56;
+    background: var(--clay-bg);
+    color: var(--clay-ink);
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
   }
@@ -24,6 +42,11 @@
     min-width: 320px;
     margin: 0;
     font-family: "Hind Siliguri", "Poppins", system-ui, -apple-system, sans-serif;
+    background:
+      radial-gradient(ellipse at 8% 5%, rgba(255,255,255,.9), transparent 35rem),
+      radial-gradient(ellipse at 95% 35%, rgba(199,224,245,.32), transparent 32rem),
+      var(--clay-bg);
+    color: var(--clay-ink);
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
@@ -37,27 +60,101 @@
     -webkit-tap-highlight-color: transparent;
   }
 
-  button:focus-visible, a:focus-visible {
-    outline: 2px solid #42B9F5;
+  button:focus-visible, a:focus-visible, input:focus-visible,
+  textarea:focus-visible, select:focus-visible {
+    outline: 3px solid rgba(61, 131, 189, .58);
     outline-offset: 3px;
   }
 
-  img {
-    max-width: 100%;
-  }
+  img { max-width: 100%; }
 
   ::selection {
-    color: #0B1D3A;
-    background: #BFEAFF;
+    color: #102747;
+    background: #c6e5fa;
   }
 }
 
 .font-en {
   font-family: "Poppins", "Hind Siliguri", system-ui, -apple-system, sans-serif;
 }
-
 .font-bn {
   font-family: "Hind Siliguri", "Poppins", system-ui, -apple-system, sans-serif;
+}
+
+/* Global claymorphism surfaces: raised, soft and tactile rather than flat cards. */
+main section [class*="rounded-"][class*="bg-white"],
+main section [class*="rounded-"][class*="bg-\\[#F7FAFE\\]"],
+main section [class*="rounded-"][class*="bg-\\[#EAF6FF\\]"],
+main section article[class*="rounded-"],
+main section figure[class*="rounded-"] {
+  background-color: #edf3f9 !important;
+  border: 1px solid rgba(255,255,255,.86) !important;
+  box-shadow: var(--clay-shadow);
+}
+
+main section [class*="rounded-"][class*="bg-white"]:hover,
+main section article[class*="rounded-"]:hover,
+main section figure[class*="rounded-"]:hover {
+  box-shadow:
+    12px 12px 26px rgba(163,179,199,.4),
+    -12px -12px 26px rgba(255,255,255,.98);
+  transition: box-shadow .25s ease, transform .25s ease;
+}
+
+header.no-print {
+  background: rgba(237,243,249,.88) !important;
+  border: 1px solid rgba(255,255,255,.8) !important;
+  border-radius: 0 0 22px 22px;
+  box-shadow: 0 8px 24px rgba(139,158,181,.18), 0 2px 5px rgba(255,255,255,.9);
+}
+
+header.no-print nav a[aria-current="page"] {
+  color: #245f91 !important;
+}
+
+button[class*="rounded-"],
+a[class*="rounded-"][class*="bg-"] {
+  transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease;
+}
+
+button[class*="rounded-"]:active,
+a[class*="rounded-"][class*="bg-"]:active {
+  transform: translateY(1px) scale(.985);
+}
+
+main button[class*="bg-[#102A56]"],
+main a[class*="bg-[#102A56]"],
+main button[class*="bg-[#0B1D3A]"],
+main a[class*="bg-[#0B1D3A]"] {
+  background: linear-gradient(145deg, #244c7c, #15365f) !important;
+  color: #fff !important;
+  border: 1px solid rgba(255,255,255,.2) !important;
+  box-shadow: 6px 6px 13px rgba(139,158,181,.42), -4px -4px 10px rgba(255,255,255,.76);
+}
+
+main button[class*="bg-[#42B9F5]"],
+main a[class*="bg-[#42B9F5]"] {
+  background: linear-gradient(145deg, #a6dcf7, #6dbbe7) !important;
+  color: #12365a !important;
+  border: 1px solid rgba(255,255,255,.75) !important;
+  box-shadow: 5px 5px 12px rgba(139,158,181,.32), -4px -4px 10px rgba(255,255,255,.9);
+}
+
+input, textarea, select {
+  border-radius: 14px !important;
+  background: #edf3f9 !important;
+  border: 1px solid rgba(255,255,255,.92) !important;
+  box-shadow: var(--clay-inset);
+  color: #17345f;
+}
+
+input::placeholder, textarea::placeholder {
+  color: #8798ad;
+}
+
+table, [role="table"] {
+  border-radius: 18px;
+  overflow: hidden;
 }
 
 .teacher-slider {
@@ -66,42 +163,33 @@
   overscroll-behavior-x: contain;
   scroll-padding-inline: 1px;
 }
-.teacher-slider::-webkit-scrollbar {
-  display: none;
-}
+.teacher-slider::-webkit-scrollbar { display: none; }
 
 @keyframes floatSlow {
-  0%, 100% { transform: translateY(0px); }
+  0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-10px); }
 }
-
-.animate-float-slow {
-  animation: floatSlow 6s ease-in-out infinite;
-}
+.animate-float-slow { animation: floatSlow 6s ease-in-out infinite; }
 
 @media (max-width: 639px) {
-  .teacher-slider {
-    margin-inline: -2px;
-    padding-inline: 2px;
+  .teacher-slider { margin-inline: -2px; padding-inline: 2px; }
+  header.no-print { border-radius: 0 0 16px 16px; }
+  main section [class*="rounded-"][class*="bg-white"] {
+    box-shadow: 6px 6px 15px rgba(163,179,199,.34), -6px -6px 15px rgba(255,255,255,.9);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .animate-float-slow,
-  .animate-fade-in,
-  * {
-    animation-duration: 0.01ms !important;
+  .animate-float-slow, .animate-fade-in, * {
+    animation-duration: .01ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    transition-duration: .01ms !important;
   }
 }
 
 @media print {
   .no-print { display: none !important; }
-  body {
-    background: #ffffff !important;
-    color: #0B1D3A !important;
-  }
+  body { background: #fff !important; color: #102747 !important; }
   .print-only { display: block !important; }
 }
