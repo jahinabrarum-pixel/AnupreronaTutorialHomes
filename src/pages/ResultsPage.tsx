@@ -38,7 +38,7 @@ export function ResultsPage() {
       </div>
 
       {/* Privacy Notice */}
-      <div className="rounded-2xl bg-[#EAF6FF] border border-[#42B9F5]/30 p-5 flex items-start gap-3 text-sm text-[#0B1D3A]">
+      <div className="rounded-xl bg-[#EAF6FF] border border-[#42B9F5]/30 p-5 flex items-start gap-3 text-sm text-[#0B1D3A]">
         <ShieldCheck className="h-5 w-5 shrink-0 text-[#102A56] mt-0.5" aria-hidden="true" />
         <p className="leading-relaxed">
           শিক্ষার্থীদের ব্যক্তিগত গোপনীয়তা রক্ষায় কোনো ব্যক্তিগত রোল নম্বর অনুসন্ধান বা ব্যক্তিগত রেকর্ড এখানে প্রকাশ করা হয় না। শুধুমাত্র কর্তৃপক্ষ কর্তৃক অনুমোদিত পাবলিক ফলাফল নথি এখানে দেখা যাবে।
@@ -49,7 +49,7 @@ export function ResultsPage() {
       <section>
         <h2 className="text-2xl font-bold text-[#0B1D3A] mb-5">পরীক্ষার ঘোষণা (Exam Updates)</h2>
         {loading ? (
-          <div className="h-44 rounded-2xl bg-white border border-[#102A56]/10 animate-pulse" />
+          <div className="h-44 rounded-xl bg-white border border-[#102A56]/10 animate-pulse" />
         ) : exams.length === 0 ? (
           <EmptyState
             title="বর্তমানে কোনো নতুন পরীক্ষার ঘোষণা নেই"
@@ -60,7 +60,7 @@ export function ResultsPage() {
             {exams.map((exam) => (
               <article
                 key={exam.id}
-                className="rounded-2xl bg-white border border-[#102A56]/10 p-6 flex flex-col justify-between"
+                className="rounded-xl bg-white border border-[#102A56]/10 p-6 flex flex-col justify-between"
               >
                 <div>
                   <p className="text-xs text-[#102A56]/60 tabular-nums">
@@ -95,14 +95,14 @@ export function ResultsPage() {
           প্রকাশিত ফলাফল (Published Results)
         </h2>
         {loading ? (
-          <div className="h-44 rounded-2xl bg-white border border-[#102A56]/10 animate-pulse" />
+          <div className="h-44 rounded-xl bg-white border border-[#102A56]/10 animate-pulse" />
         ) : results.length === 0 ? (
           <EmptyState
             title="এখনো কোনো পাবলিক ফলাফল প্রকাশিত হয়নি"
             description="অনুমোদিত ফলাফল নথি অ্যাডমিন ড্যাশবোর্ড থেকে যুক্ত করলে এখানে ডাউনলোডের জন্য উপলব্ধ হবে।"
           />
         ) : (
-          <div className="rounded-2xl bg-white border border-[#102A56]/10 divide-y divide-[#102A56]/8 overflow-hidden">
+          <div className="rounded-xl bg-white border border-[#102A56]/10 divide-y divide-[#102A56]/8 overflow-hidden">
             {results.map((res) => (
               <article
                 key={res.id}
