@@ -16,10 +16,39 @@
     font-family: "Hind Siliguri", "Poppins", system-ui, -apple-system, sans-serif;
     background-color: #F7FAFE;
     color: #102A56;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    min-width: 320px;
+    margin: 0;
+    font-family: "Hind Siliguri", "Poppins", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
   }
 
   h1, h2, h3, h4 {
     text-wrap: balance;
+    letter-spacing: -0.025em;
+  }
+
+  button, a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button:focus-visible, a:focus-visible {
+    outline: 2px solid #42B9F5;
+    outline-offset: 3px;
+  }
+
+  img {
+    max-width: 100%;
+  }
+
+  ::selection {
+    color: #0B1D3A;
+    background: #BFEAFF;
   }
 }
 
@@ -31,23 +60,34 @@
   font-family: "Hind Siliguri", "Poppins", system-ui, -apple-system, sans-serif;
 }
 
+.teacher-slider {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  overscroll-behavior-x: contain;
+  scroll-padding-inline: 1px;
+}
+.teacher-slider::-webkit-scrollbar {
+  display: none;
+}
+
 @keyframes floatSlow {
-  0%, 100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-10px);
-  }
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
 }
 
 .animate-float-slow {
   animation: floatSlow 6s ease-in-out infinite;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+@media (max-width: 639px) {
+  .teacher-slider {
+    margin-inline: -2px;
+    padding-inline: 2px;
   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
   .animate-float-slow,
   .animate-fade-in,
   * {
@@ -58,14 +98,10 @@
 }
 
 @media print {
-  .no-print {
-    display: none !important;
-  }
+  .no-print { display: none !important; }
   body {
     background: #ffffff !important;
     color: #0B1D3A !important;
   }
-  .print-only {
-    display: block !important;
-  }
+  .print-only { display: block !important; }
 }

@@ -56,7 +56,7 @@ export function PublicLayout({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-screen flex flex-col bg-[#F7FAFE] text-[#102A56]">
       {/* Sticky Single-Row 3-Zone Header */}
-      <header className="no-print sticky top-0 z-40 h-16 bg-white/95 backdrop-blur-md border-b border-[#102A56]/10">
+      <header className="no-print sticky top-0 z-40 h-[68px] bg-white/95 backdrop-blur-xl border-b border-[#102A56]/[0.07] shadow-[0_4px_24px_rgba(11,29,58,0.045)]">
         <div className="mx-auto flex h-full max-w-6xl items-center justify-between gap-8 px-4 sm:px-6 lg:px-8">
           {/* Zone 1: Single-line Brand Wordmark */}
           <Link
@@ -64,17 +64,17 @@ export function PublicLayout({ children }: { children: ReactNode }) {
             className="font-en text-lg font-bold tracking-tight text-[#0B1D3A] whitespace-nowrap shrink-0 flex items-center gap-2.5"
           >
             {settings.logoUrl && (isMediaRef(settings.logoUrl) || sanitizeUrl(settings.logoUrl)) ? (
-              <div className="h-8 w-8 rounded-lg overflow-hidden shrink-0">
+              <div className="h-10 w-10 rounded-full overflow-hidden shrink-0 ring-1 ring-[#102A56]/15 bg-white">
                 <SafeImage
                   src={settings.logoUrl}
                   alt={settings.englishName}
-                  className="h-8 w-8 object-contain"
+                  className="h-10 w-10 object-contain"
                 />
               </div>
             ) : (
               <span
                 aria-hidden="true"
-                className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#102A56] text-white text-sm font-bold shrink-0"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#102A56] text-white text-sm font-bold shrink-0 shadow-sm"
               >
                 অ
               </span>
@@ -108,7 +108,7 @@ export function PublicLayout({ children }: { children: ReactNode }) {
           <div className="flex items-center gap-2 shrink-0">
             <Link
               to="/admission"
-              className="hidden sm:inline-flex font-en items-center justify-center rounded-lg bg-[#102A56] px-4 py-2 text-sm font-medium text-white hover:bg-[#0B1D3A] transition-colors whitespace-nowrap shrink-0"
+              className="hidden sm:inline-flex font-en items-center justify-center rounded-xl bg-[#102A56] px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:shadow-md hover:bg-[#0B1D3A] transition-colors whitespace-nowrap shrink-0"
             >
               Admission
             </Link>
@@ -128,12 +128,12 @@ export function PublicLayout({ children }: { children: ReactNode }) {
       {/* Mobile Navigation Drawer */}
       {menuOpen && (
         <div
-          className="no-print fixed inset-0 top-16 z-30 bg-[#0B1D3A]/40 md:hidden"
+          className="no-print fixed inset-0 top-[68px] z-30 bg-[#0B1D3A]/40 md:hidden"
           onClick={() => setMenuOpen(false)}
         >
           <nav
             aria-label="Mobile navigation"
-            className="bg-white border-b border-[#102A56]/10 px-4 py-4 shadow-xl max-h-[calc(100vh-4rem)] overflow-y-auto"
+            className="bg-white border-b border-[#102A56]/10 px-4 py-5 shadow-2xl rounded-b-3xl max-h-[calc(100vh-4rem)] overflow-y-auto"
             onClick={(e) => e.stopPropagation()}
           >
             <ul className="space-y-1">
@@ -143,7 +143,7 @@ export function PublicLayout({ children }: { children: ReactNode }) {
                     to={item.to}
                     end={item.to === '/'}
                     className={({ isActive }) =>
-                      `block rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
+                      `block rounded-xl px-4 py-3 text-sm font-medium transition-colors ${
                         isActive
                           ? 'bg-[#EAF6FF] text-[#0B1D3A] font-semibold'
                           : 'text-[#102A56]/80 hover:bg-[#F7FAFE]'
@@ -296,7 +296,7 @@ export function PublicLayout({ children }: { children: ReactNode }) {
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Chat on WhatsApp"
-          className="flex h-12 w-12 items-center justify-center rounded-full bg-[#102A56] text-[#42B9F5] shadow-lg border border-[#42B9F5]/30 hover:bg-[#0B1D3A] transition-colors"
+          className="flex h-12 w-12 items-center justify-center rounded-full bg-[#102A56] text-[#42B9F5] shadow-[0_12px_30px_rgba(11,29,58,0.24)] border border-[#42B9F5]/30 hover:bg-[#0B1D3A] transition-colors"
         >
           <MessageCircle className="h-6 w-6" />
         </a>
