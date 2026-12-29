@@ -48,6 +48,7 @@ export function HomePage() {
   const [materials, setMaterials] = useState<StudyMaterial[]>([]);
   const [selectedClass, setSelectedClass] = useState<AcademicClass | null>(null);
   const [selectedTeacher, setSelectedTeacher] = useState<Teacher | null>(null);
+  const [heroIndex, setHeroIndex] = useState(0);
 
   useEffect(() => {
     let active = true;
@@ -88,6 +89,16 @@ export function HomePage() {
     'আসসালামু আলাইকুম, অনুপ্রেরণা টিউটোরিয়াল হোমস সম্পর্কে জানতে চাই।'
   );
   const fbUrl = sanitizeUrl(settings.facebookUrl);
+  const heroImages = [homepage.heroImageUrl, ...gallery.slice(0, 4).map((item) => item.imageUrl)]
+    .filter((url): url is string => Boolean(url));
+
+  useEffect(() => {
+    if (heroImages.length < 2) return;
+    const timer = window.setInterval(() => {
+      setHeroIndex((current) => (current + 1) % heroImages.length);
+    }, 5200);
+    return () => window.clearInterval(timer);
+  }, [heroImages.length]);
 
   return (
     <div>
@@ -128,11 +139,25 @@ export function HomePage() {
             <div className="lg:col-span-6 flex justify-center">
               <div className="relative w-full max-w-lg rounded-2xl overflow-hidden shadow-md border border-[#102A56]/10 bg-[#EAF6FF]">
                 <SafeImage
-                  src={homepage.heroImageUrl || ASSETS.heroIllustration}
+                  src={heroImages[heroIndex] || ASSETS.heroIllustration}
                   alt={settings.englishName}
                   loading="eager"
                   className="w-full h-auto object-cover aspect-4/3"
                 />
+                {heroImages.length > 1 && (
+                  <div className="absolute bottom-3 left-0 right-0 flex items-center justify-center gap-2" aria-label="হোমপেজ ছবির স্লাইডার">
+                    {heroImages.map((image, index) => (
+                      <button
+                        key={image + index}
+                        type="button"
+                        onClick={() => setHeroIndex(index)}
+                        aria-label={`ছবি ${index + 1} দেখুন`}
+                        aria-current={heroIndex === index ? 'true' : undefined}
+                        className={`h-2 rounded-full border border-white/70 transition-all ${heroIndex === index ? 'w-7 bg-white' : 'w-2 bg-white/55 hover:bg-white'}`}
+                      />
+                    ))}
+                  </div>
+                )}
               </div>
             </div>
           </div>
