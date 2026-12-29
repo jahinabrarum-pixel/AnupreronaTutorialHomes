@@ -37,7 +37,7 @@ export function FaqPage() {
       {loading ? (
         <div className="space-y-3">
           {[1, 2, 3].map((i) => (
-            <div key={i} className="h-16 rounded-2xl bg-white border border-[#102A56]/10 animate-pulse" />
+            <div key={i} className="h-16 rounded-xl bg-white border border-[#102A56]/10 animate-pulse" />
           ))}
         </div>
       ) : faqs.length === 0 ? (
@@ -46,7 +46,7 @@ export function FaqPage() {
           description="অ্যাডমিন ড্যাশবোর্ড থেকে প্রশ্ন ও উত্তর যুক্ত করার পর এখানে প্রদর্শিত হবে।"
         />
       ) : (
-        <div className="rounded-2xl bg-white border border-[#102A56]/10 divide-y divide-[#102A56]/8 overflow-hidden">
+        <div className="rounded-xl bg-white border border-[#102A56]/10 divide-y divide-[#102A56]/8 overflow-hidden">
           {faqs.map((faq) => {
             const isOpen = openId === faq.id;
             return (
