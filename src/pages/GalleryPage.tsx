@@ -21,7 +21,7 @@ export function GalleryPage() {
   }, []);
 
   return (
-    <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-10">
+    <div data-page="gallery" className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-10">
       <div>
         <p className="font-en text-xs font-semibold text-[#102A56]/60 tracking-wider">Gallery</p>
         <h1 className="mt-1 text-3xl sm:text-4xl font-bold text-[#0B1D3A]">
