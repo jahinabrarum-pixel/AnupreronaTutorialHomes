@@ -71,9 +71,9 @@ export function TeacherSlider({ teachers, classes, onSelect }: TeacherSliderProp
               data-teacher-card
               type="button"
               onClick={() => onSelect(teacher)}
-              className="group text-left snap-start shrink-0 w-[min(82vw,340px)] sm:w-[290px] rounded-3xl border border-[#102A56]/10 bg-white overflow-hidden shadow-[0_8px_28px_rgba(11,29,58,0.05)] hover:border-[#42B9F5]/60 hover:shadow-[0_16px_38px_rgba(11,29,58,0.12)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#42B9F5] transition-all cursor-pointer"
+              className="group text-left snap-start shrink-0 w-[min(82vw,340px)] sm:w-[290px] rounded-2xl border border-[#102A56]/10 bg-white overflow-hidden shadow-sm hover:border-[#42B9F5]/60 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#42B9F5] transition-all cursor-pointer"
             >
-              <div className="relative aspect-[4/3] bg-[#EAF6FF] overflow-hidden">
+              <div className="relative aspect-[5/4] bg-[#EAF6FF] overflow-hidden">
                 <SafeImage
                   src={teacher.photoUrl}
                   alt={teacher.name}
@@ -82,7 +82,7 @@ export function TeacherSlider({ teachers, classes, onSelect }: TeacherSliderProp
                 />
                 <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#0B1D3A]/35 to-transparent pointer-events-none" />
               </div>
-              <div className="p-5 sm:p-5 min-h-[168px] flex flex-col">
+              <div className="p-5 sm:p-5 min-h-[158px] flex flex-col">
                 <h3 className="text-lg font-bold text-[#0B1D3A] leading-snug line-clamp-1">{teacher.name}</h3>
                 <p className="mt-1.5 text-sm font-medium text-[#24608C] line-clamp-2 min-h-10">
                   {teacher.subject}{taught ? ` · ${taught}` : ''}
