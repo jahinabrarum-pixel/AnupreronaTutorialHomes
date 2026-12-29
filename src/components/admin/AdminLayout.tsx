@@ -107,7 +107,7 @@ export function AdminLayout({ title, children }: { title: string; children: Reac
   };
 
   const navContent = (
-    <div className="flex h-full flex-col bg-[#0B1D3A] text-white">
+    <div className="flex h-full flex-col bg-[#102A56] text-white">
       <div className="flex items-center justify-between px-5 h-16 border-b border-white/10 shrink-0">
         <Link to="/admin" className="font-en text-base font-bold tracking-tight whitespace-nowrap">
           Anuprerona <span className="text-[#42B9F5]">Admin</span>
@@ -130,9 +130,9 @@ export function AdminLayout({ title, children }: { title: string; children: Reac
             end={end}
             onClick={() => setSidebarOpen(false)}
             className={({ isActive }) =>
-              `font-en flex items-center gap-3 rounded-lg px-3 py-2 text-xs font-medium transition-colors whitespace-nowrap ${
+              `font-en flex items-center gap-3 rounded-md px-3 py-2.5 text-xs font-medium transition-colors whitespace-nowrap ${
                 isActive
-                  ? 'bg-[#102A56] text-[#42B9F5] border border-[#42B9F5]/30'
+                  ? 'bg-white/10 text-white border border-white/15'
                   : 'text-white/75 hover:bg-white/5 hover:text-white border border-transparent'
               }`
             }
@@ -181,7 +181,7 @@ export function AdminLayout({ title, children }: { title: string; children: Reac
 
       {/* Workspace */}
       <div className="flex-1 min-w-0 flex flex-col">
-        <header className="sticky top-0 z-30 h-16 bg-white border-b border-[#102A56]/10 px-4 sm:px-6 flex items-center justify-between gap-4">
+        <header className="sticky top-0 z-30 h-16 bg-white border-b border-[#102A56]/10 shadow-sm px-4 sm:px-6 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"
