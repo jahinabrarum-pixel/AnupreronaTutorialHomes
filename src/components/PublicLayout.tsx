@@ -85,7 +85,7 @@ export function PublicLayout({ children }: { children: ReactNode }) {
           {/* Zone 2: 5 Single-Line Nav Links */}
           <nav
             aria-label="Primary navigation"
-            className="hidden md:flex items-center gap-6 text-sm font-medium text-[#102A56]/75"
+            className="hidden md:flex items-center gap-5 lg:gap-7 text-[13px] font-semibold text-[#102A56]/75"
           >
             {PRIMARY_NAV.map((item) => (
               <NavLink
@@ -108,7 +108,7 @@ export function PublicLayout({ children }: { children: ReactNode }) {
           <div className="flex items-center gap-2 shrink-0">
             <Link
               to="/admission"
-              className="hidden sm:inline-flex font-en items-center justify-center rounded-xl bg-[#102A56] px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:shadow-md hover:bg-[#0B1D3A] transition-colors whitespace-nowrap shrink-0"
+              className="hidden sm:inline-flex font-en items-center justify-center rounded-xl bg-[#102A56] px-5 py-3 text-sm font-semibold text-white shadow-sm hover:shadow-md hover:bg-[#0B1D3A] transition-colors whitespace-nowrap shrink-0"
             >
               Admission
             </Link>
@@ -133,7 +133,7 @@ export function PublicLayout({ children }: { children: ReactNode }) {
         >
           <nav
             aria-label="Mobile navigation"
-            className="bg-white border-b border-[#102A56]/10 px-4 py-5 shadow-2xl rounded-b-2xl max-h-[calc(100vh-4rem)] overflow-y-auto"
+            className="bg-white border-b border-[#102A56]/10 px-4 py-5 shadow-2xl rounded-b-2xl max-h-[calc(100dvh-4.25rem)] overflow-y-auto"
             onClick={(e) => e.stopPropagation()}
           >
             <ul className="space-y-1">
@@ -180,7 +180,7 @@ export function PublicLayout({ children }: { children: ReactNode }) {
 
       {/* Footer */}
       <footer className="no-print bg-[#0B1D3A] text-white mt-16">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-14">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-10">
             <div className="md:col-span-5">
               <p className="text-xl font-bold text-white">{settings.institutionName}</p>
