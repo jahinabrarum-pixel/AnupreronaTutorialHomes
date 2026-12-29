@@ -105,3 +105,62 @@
   }
   .print-only { display: block !important; }
 }
+
+
+/* Creative Premium UI foundation — restrained, editorial and accessible */
+:root {
+  color-scheme: light;
+  --site-navy: #102A56;
+  --site-deep: #0B1D3A;
+  --site-blue: #42B9F5;
+  --site-surface: #FFFFFF;
+  --site-canvas: #F7FAFE;
+  --site-border: rgba(16, 42, 86, 0.11);
+  --site-muted: #5D6D85;
+}
+
+html { scroll-padding-top: 5.5rem; }
+body { background: var(--site-canvas); }
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
+
+a, button, input, select, textarea {
+  transition-property: color, background-color, border-color, box-shadow, transform;
+  transition-duration: 180ms;
+  transition-timing-function: ease-out;
+}
+
+:where(input, select, textarea) {
+  accent-color: var(--site-navy);
+}
+
+:where(input:not([type="checkbox"]):not([type="radio"]), select, textarea):focus-visible {
+  outline: 2px solid var(--site-blue);
+  outline-offset: 2px;
+}
+
+:where(button, a) { touch-action: manipulation; }
+
+@media (hover: hover) and (pointer: fine) {
+  :where(a, button):not(:disabled):active { transform: translateY(1px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Consistent content rhythm across distinct page layouts */
+main > div.mx-auto {
+  width: 100%;
+}
+main h1 {
+  letter-spacing: -0.035em;
+}
+main h2 {
+  letter-spacing: -0.025em;
+}
