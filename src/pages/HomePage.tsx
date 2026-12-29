@@ -92,7 +92,7 @@ export function HomePage() {
   return (
     <div>
       {/* 1. Hero Section */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-[#EAF6FF] via-[#F2F9FF] to-[#F7FAFE] border-b border-[#102A56]/8">
+      <section className="relative overflow-hidden bg-[#EAF6FF] border-b border-[#102A56]/8">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             <div className="lg:col-span-6 space-y-5">
@@ -126,7 +126,7 @@ export function HomePage() {
             </div>
 
             <div className="lg:col-span-6 flex justify-center">
-              <div className="relative w-full max-w-lg animate-float-slow rounded-3xl overflow-hidden shadow-xl border border-white/80 bg-[#EAF6FF]">
+              <div className="relative w-full max-w-lg rounded-2xl overflow-hidden shadow-md border border-[#102A56]/10 bg-[#EAF6FF]">
                 <SafeImage
                   src={homepage.heroImageUrl || ASSETS.heroIllustration}
                   alt={settings.englishName}

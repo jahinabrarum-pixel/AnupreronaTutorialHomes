@@ -83,7 +83,7 @@ export function NoticesPage() {
       {loading ? (
         <div className="space-y-4">
           {[1, 2, 3].map((i) => (
-            <div key={i} className="h-32 rounded-2xl bg-white border border-[#102A56]/10 animate-pulse" />
+            <div key={i} className="h-32 rounded-xl bg-white border border-[#102A56]/10 animate-pulse" />
           ))}
         </div>
       ) : filtered.length === 0 ? (
@@ -93,7 +93,7 @@ export function NoticesPage() {
           {filtered.map((notice) => (
             <article
               key={notice.id}
-              className="rounded-2xl bg-white border border-[#102A56]/10 p-6 hover:border-[#42B9F5]/60 transition-colors"
+              className="rounded-xl bg-white border border-[#102A56]/10 p-6 hover:border-[#42B9F5]/60 transition-colors"
             >
               <div className="flex flex-wrap items-center gap-2 text-xs text-[#102A56]/60">
                 {notice.pinned && (

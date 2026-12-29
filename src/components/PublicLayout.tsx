@@ -56,7 +56,7 @@ export function PublicLayout({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-screen flex flex-col bg-[#F7FAFE] text-[#102A56]">
       {/* Sticky Single-Row 3-Zone Header */}
-      <header className="no-print sticky top-0 z-40 h-[68px] bg-white/95 backdrop-blur-xl border-b border-[#102A56]/[0.07] shadow-[0_4px_24px_rgba(11,29,58,0.045)]">
+      <header className="no-print sticky top-0 z-40 h-[68px] bg-white border-b border-[#102A56]/10 shadow-sm">
         <div className="mx-auto flex h-full max-w-6xl items-center justify-between gap-8 px-4 sm:px-6 lg:px-8">
           {/* Zone 1: Single-line Brand Wordmark */}
           <Link
@@ -64,7 +64,7 @@ export function PublicLayout({ children }: { children: ReactNode }) {
             className="font-en text-lg font-bold tracking-tight text-[#0B1D3A] whitespace-nowrap shrink-0 flex items-center gap-2.5"
           >
             {settings.logoUrl && (isMediaRef(settings.logoUrl) || sanitizeUrl(settings.logoUrl)) ? (
-              <div className="h-10 w-10 rounded-full overflow-hidden shrink-0 ring-1 ring-[#102A56]/15 bg-white">
+              <div className="h-10 w-10 rounded-xl overflow-hidden shrink-0 ring-1 ring-[#102A56]/15 bg-white">
                 <SafeImage
                   src={settings.logoUrl}
                   alt={settings.englishName}
@@ -74,7 +74,7 @@ export function PublicLayout({ children }: { children: ReactNode }) {
             ) : (
               <span
                 aria-hidden="true"
-                className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#102A56] text-white text-sm font-bold shrink-0 shadow-sm"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-[#102A56] text-white text-sm font-bold shrink-0"
               >
                 অ
               </span>
@@ -133,7 +133,7 @@ export function PublicLayout({ children }: { children: ReactNode }) {
         >
           <nav
             aria-label="Mobile navigation"
-            className="bg-white border-b border-[#102A56]/10 px-4 py-5 shadow-2xl rounded-b-3xl max-h-[calc(100vh-4rem)] overflow-y-auto"
+            className="bg-white border-b border-[#102A56]/10 px-4 py-5 shadow-2xl rounded-b-2xl max-h-[calc(100vh-4rem)] overflow-y-auto"
             onClick={(e) => e.stopPropagation()}
           >
             <ul className="space-y-1">

@@ -106,7 +106,7 @@ export function MaterialsPage() {
       {loading ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {[1, 2, 3].map((i) => (
-            <div key={i} className="h-72 rounded-2xl bg-white border border-[#102A56]/10 animate-pulse" />
+            <div key={i} className="h-72 rounded-xl bg-white border border-[#102A56]/10 animate-pulse" />
           ))}
         </div>
       ) : filtered.length === 0 ? (
@@ -119,7 +119,7 @@ export function MaterialsPage() {
           {filtered.map((item) => (
             <article
               key={item.id}
-              className="rounded-2xl bg-white border border-[#102A56]/10 overflow-hidden flex flex-col"
+              className="rounded-xl bg-white border border-[#102A56]/10 overflow-hidden flex flex-col"
             >
               <div className="aspect-4/3 bg-[#EAF6FF] overflow-hidden">
                 <SafeImage

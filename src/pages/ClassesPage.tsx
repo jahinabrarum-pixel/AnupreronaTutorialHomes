@@ -84,9 +84,9 @@ export function ClassesPage() {
               key={cls.id}
               type="button"
               onClick={() => setSelected(cls)}
-              className="group text-left rounded-2xl bg-white border border-[#102A56]/10 overflow-hidden hover:border-[#42B9F5] hover:shadow-md transition-all flex flex-col cursor-pointer"
+              className="group text-left rounded-xl bg-white border border-[#102A56]/10 overflow-hidden hover:border-[#42B9F5]/70 hover:shadow-lg transition-all flex flex-col cursor-pointer"
             >
-              <div className="aspect-4/3 overflow-hidden bg-[#EAF6FF]">
+              <div className="aspect-[5/3] overflow-hidden bg-[#EAF6FF]">
                 <SafeImage
                   src={cls.imageUrl}
                   alt={cls.name}
@@ -94,7 +94,7 @@ export function ClassesPage() {
                   className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
                 />
               </div>
-              <div className="p-6 flex-1 flex flex-col">
+              <div className="p-5 sm:p-6 flex-1 flex flex-col">
                 <p className="font-en text-xs font-medium text-[#102A56]/60">{cls.name}</p>
                 <h2 className="mt-1 text-xl font-bold text-[#0B1D3A]">{cls.banglaName}</h2>
                 <p className="mt-2 text-sm text-[#102A56]/75 leading-relaxed flex-1">

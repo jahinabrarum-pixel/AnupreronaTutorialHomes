@@ -88,7 +88,7 @@ export function AdmissionPage() {
       <form
         onSubmit={handleSubmitWebsite}
         noValidate
-        className="rounded-2xl bg-white border border-[#102A56]/10 p-6 sm:p-8 space-y-5 shadow-xs"
+        className="rounded-xl bg-white border border-[#102A56]/10 p-6 sm:p-8 space-y-5 shadow-xs"
       >
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
           <div>
@@ -223,7 +223,7 @@ export function AdmissionPage() {
       {savedSuccess && (
         <div
           role="status"
-          className="mt-6 rounded-2xl bg-emerald-50 border border-emerald-200 p-5 flex items-start gap-3 text-sm text-emerald-900"
+          className="mt-6 rounded-xl bg-emerald-50 border border-emerald-200 p-5 flex items-start gap-3 text-sm text-emerald-900"
         >
           <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-700 mt-0.5" aria-hidden="true" />
           <p>
@@ -233,7 +233,7 @@ export function AdmissionPage() {
       )}
 
       {preparedWa && (
-        <div className="mt-6 rounded-2xl bg-white border border-[#42B9F5]/60 p-6 space-y-4">
+        <div className="mt-6 rounded-xl bg-white border border-[#42B9F5]/60 p-6 space-y-4">
           <div>
             <h2 className="text-base font-bold text-[#0B1D3A]">
               প্রস্তুতকৃত হোয়াটসঅ্যাপ বার্তা

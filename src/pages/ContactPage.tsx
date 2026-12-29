@@ -73,7 +73,7 @@ export function ContactPage() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Contact Details */}
         <div className="lg:col-span-5 space-y-5">
-          <div className="rounded-2xl bg-white border border-[#102A56]/10 p-6 space-y-5">
+          <div className="rounded-xl bg-white border border-[#102A56]/10 p-6 space-y-5">
             <div className="flex items-start gap-3">
               <div className="rounded-lg bg-[#EAF6FF] p-2.5 text-[#102A56] shrink-0">
                 <Phone className="h-5 w-5" aria-hidden="true" />
@@ -136,7 +136,7 @@ export function ContactPage() {
             </div>
           </div>
 
-          <div className="rounded-2xl overflow-hidden border border-[#102A56]/10 bg-white">
+          <div className="rounded-xl overflow-hidden border border-[#102A56]/10 bg-white">
             <iframe
               title="Anuprerona Tutorial Homes Location"
               src="https://maps.google.com/maps?q=JXR9%2BFFJ%2C%203542%20Comilla%2C%20Bangladesh&t=&z=15&ie=UTF8&iwloc=&output=embed"
@@ -152,7 +152,7 @@ export function ContactPage() {
           <form
             onSubmit={handleSubmit}
             noValidate
-            className="rounded-2xl bg-white border border-[#102A56]/10 p-6 sm:p-8 space-y-5"
+            className="rounded-xl bg-white border border-[#102A56]/10 p-6 sm:p-8 space-y-5"
           >
             <h2 className="text-xl font-bold text-[#0B1D3A]">বার্তা পাঠান (Send Message)</h2>
 
@@ -229,7 +229,7 @@ export function ContactPage() {
           {savedSuccess && (
             <div
               role="status"
-              className="rounded-2xl bg-emerald-50 border border-emerald-200 p-4 flex items-center gap-2.5 text-sm text-emerald-900"
+              className="rounded-xl bg-emerald-50 border border-emerald-200 p-4 flex items-center gap-2.5 text-sm text-emerald-900"
             >
               <CheckCircle2 className="h-5 w-5 text-emerald-700 shrink-0" aria-hidden="true" />
               <span>আপনার বার্তাটি সফলভাবে সংরক্ষিত হয়েছে।</span>
@@ -237,7 +237,7 @@ export function ContactPage() {
           )}
 
           {preparedWa && (
-            <div className="rounded-2xl bg-white border border-[#42B9F5]/60 p-6 space-y-3">
+            <div className="rounded-xl bg-white border border-[#42B9F5]/60 p-6 space-y-3">
               <h3 className="text-sm font-bold text-[#0B1D3A]">প্রস্তুতকৃত হোয়াটসঅ্যাপ বার্তা</h3>
               <p className="text-xs text-[#102A56]/70">
                 বার্তাটি স্বয়ংক্রিয়ভাবে পাঠানো হয়নি। নিচের বাটনে ক্লিক করে WhatsApp-এ গিয়ে Send করুন।
