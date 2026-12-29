@@ -164,3 +164,104 @@ main h1 {
 main h2 {
   letter-spacing: -0.025em;
 }
+
+
+/* Page-level visual system */
+:where([data-page]) {
+  width: 100%;
+  isolation: isolate;
+}
+:where([data-page]) > div:first-child:not([data-page]) {
+  min-width: 0;
+}
+:where([data-page]) > div:first-child h1,
+:where([data-page]) > section:first-child h1 {
+  max-width: 18ch;
+  color: var(--site-deep);
+  line-height: 1.14;
+}
+:where([data-page]) > div:first-child > p:first-child,
+:where([data-page]) > section:first-child > div > p:first-child {
+  color: #24608C;
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+:where([data-page]) article,
+:where([data-page]) button[class*="rounded"][class*="border"],
+:where([data-page]) a[class*="rounded"][class*="border"] {
+  -webkit-tap-highlight-color: transparent;
+}
+:where([data-page]) article[class*="bg-white"],
+:where([data-page]) div[class*="bg-white"][class*="border"] {
+  border-color: rgba(16, 42, 86, .10);
+  box-shadow: 0 5px 22px rgba(11, 29, 58, .035);
+}
+:where([data-page]) input,
+:where([data-page]) select,
+:where([data-page]) textarea {
+  min-height: 2.75rem;
+  border-radius: .75rem;
+  border-color: rgba(16, 42, 86, .18);
+  background-color: #fff;
+}
+:where([data-page]) textarea { min-height: 7rem; }
+:where([data-page]) table {
+  border-collapse: separate;
+  border-spacing: 0;
+  font-variant-numeric: tabular-nums;
+}
+:where([data-page]) thead th {
+  font-weight: 700;
+  letter-spacing: .01em;
+}
+:where([data-page]) tbody tr {
+  transition: background-color 160ms ease;
+}
+:where([data-page]) tbody tr:hover {
+  background: #F3F8FD;
+}
+:where([data-page]) img {
+  color: transparent;
+}
+:where([data-page]) button:disabled,
+:where([data-page]) a[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: .55;
+}
+[data-page="classes"] button[data-class-card],
+[data-page="teachers"] button[data-teacher-card] {
+  scroll-margin-top: 6rem;
+}
+[data-page="gallery"] figure {
+  overflow: hidden;
+  border-radius: 1rem;
+  background: #fff;
+  border: 1px solid var(--site-border);
+}
+[data-page="gallery"] figure img {
+  transition: transform 280ms ease;
+}
+@media (hover: hover) {
+  [data-page="gallery"] figure:hover img { transform: scale(1.025); }
+}
+[data-page="routine"] table { min-width: 42rem; }
+[data-page="routine"] th,
+[data-page="routine"] td { white-space: nowrap; }
+[data-page="admission"] form,
+[data-page="contact"] form {
+  min-width: 0;
+}
+[data-page="faq"] [aria-expanded] {
+  text-align: left;
+}
+@media (max-width: 640px) {
+  :where([data-page]) { overflow-wrap: anywhere; }
+  :where([data-page]) > div:first-child { margin-bottom: 1.75rem; }
+  :where([data-page]) > div:first-child h1 { font-size: clamp(1.85rem, 8vw, 2.5rem); }
+  [data-page="routine"] .overflow-x-auto { border-radius: .85rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-page] figure img { transition: none; }
+}
