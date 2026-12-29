@@ -82,19 +82,19 @@
 }
 
 /* Global claymorphism surfaces: raised, soft and tactile rather than flat cards. */
-main section [class*="rounded-"][class*="bg-white"],
-main section [class*="rounded-"][class*="bg-\\[#F7FAFE\\]"],
-main section [class*="rounded-"][class*="bg-\\[#EAF6FF\\]"],
-main section article[class*="rounded-"],
-main section figure[class*="rounded-"] {
+[class*="rounded-"][class*="bg-white"],
+[class*="rounded-"][class*="bg-\\[#F7FAFE\\]"],
+[class*="rounded-"][class*="bg-\\[#EAF6FF\\]"],
+article[class*="rounded-"],
+figure[class*="rounded-"] {
   background-color: #edf3f9 !important;
   border: 1px solid rgba(255,255,255,.86) !important;
   box-shadow: var(--clay-shadow);
 }
 
-main section [class*="rounded-"][class*="bg-white"]:hover,
-main section article[class*="rounded-"]:hover,
-main section figure[class*="rounded-"]:hover {
+[class*="rounded-"][class*="bg-white"]:hover,
+article[class*="rounded-"]:hover,
+figure[class*="rounded-"]:hover {
   box-shadow:
     12px 12px 26px rgba(163,179,199,.4),
     -12px -12px 26px rgba(255,255,255,.98);
@@ -122,18 +122,18 @@ a[class*="rounded-"][class*="bg-"]:active {
   transform: translateY(1px) scale(.985);
 }
 
-main button[class*="bg-[#102A56]"],
-main a[class*="bg-[#102A56]"],
-main button[class*="bg-[#0B1D3A]"],
-main a[class*="bg-[#0B1D3A]"] {
+button[class*="bg-[#102A56]"],
+a[class*="bg-[#102A56]"],
+button[class*="bg-[#0B1D3A]"],
+a[class*="bg-[#0B1D3A]"] {
   background: linear-gradient(145deg, #244c7c, #15365f) !important;
   color: #fff !important;
   border: 1px solid rgba(255,255,255,.2) !important;
   box-shadow: 6px 6px 13px rgba(139,158,181,.42), -4px -4px 10px rgba(255,255,255,.76);
 }
 
-main button[class*="bg-[#42B9F5]"],
-main a[class*="bg-[#42B9F5]"] {
+button[class*="bg-[#42B9F5]"],
+a[class*="bg-[#42B9F5]"] {
   background: linear-gradient(145deg, #a6dcf7, #6dbbe7) !important;
   color: #12365a !important;
   border: 1px solid rgba(255,255,255,.75) !important;
@@ -174,7 +174,7 @@ table, [role="table"] {
 @media (max-width: 639px) {
   .teacher-slider { margin-inline: -2px; padding-inline: 2px; }
   header.no-print { border-radius: 0 0 16px 16px; }
-  main section [class*="rounded-"][class*="bg-white"] {
+  [class*="rounded-"][class*="bg-white"] {
     box-shadow: 6px 6px 15px rgba(163,179,199,.34), -6px -6px 15px rgba(255,255,255,.9);
   }
 }
