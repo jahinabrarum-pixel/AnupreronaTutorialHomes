@@ -25,7 +25,7 @@ export function TeachersPage() {
   }, []);
 
   return (
-    <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
+    <div data-page="teachers" className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
       <div className="mb-8 sm:mb-10">
         <p className="font-en text-xs font-semibold text-[#102A56]/60 tracking-wider">Our Teachers</p>
         <h1 className="mt-1 text-3xl sm:text-4xl font-bold leading-tight text-[#0B1D3A]">
