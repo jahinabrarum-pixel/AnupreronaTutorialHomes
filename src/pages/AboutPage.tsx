@@ -19,7 +19,7 @@ export function AboutPage() {
       {/* Split Layout */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
         <div className="lg:col-span-5">
-          <div className="h-full min-h-[300px] rounded-2xl overflow-hidden border border-[#102A56]/10 bg-[#EAF6FF]">
+          <div className="h-full min-h-[300px] rounded-xl overflow-hidden border border-[#102A56]/10 bg-[#EAF6FF]">
             <SafeImage
               src={about.imageUrl || ASSETS.aboutPhoto}
               alt={settings.institutionName}
@@ -30,7 +30,7 @@ export function AboutPage() {
         </div>
 
         <div className="lg:col-span-7 space-y-6">
-          <section className="rounded-2xl bg-white border border-[#102A56]/10 p-6 sm:p-7">
+          <section className="rounded-xl bg-white border border-[#102A56]/10 p-6 sm:p-7">
             <h2 className="text-xl font-bold text-[#0B1D3A]">পরিচিতি (Introduction)</h2>
             <p className="mt-3 text-base text-[#102A56]/80 leading-relaxed whitespace-pre-line">
               {about.introduction}
@@ -38,13 +38,13 @@ export function AboutPage() {
           </section>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-            <section className="rounded-2xl bg-white border border-[#102A56]/10 p-6">
+            <section className="rounded-xl bg-white border border-[#102A56]/10 p-6">
               <h2 className="text-lg font-bold text-[#0B1D3A]">লক্ষ্য (Mission)</h2>
               <p className="mt-2.5 text-sm text-[#102A56]/80 leading-relaxed whitespace-pre-line">
                 {about.mission}
               </p>
             </section>
-            <section className="rounded-2xl bg-white border border-[#102A56]/10 p-6">
+            <section className="rounded-xl bg-white border border-[#102A56]/10 p-6">
               <h2 className="text-lg font-bold text-[#0B1D3A]">উদ্দেশ্য (Vision)</h2>
               <p className="mt-2.5 text-sm text-[#102A56]/80 leading-relaxed whitespace-pre-line">
                 {about.vision}
@@ -52,7 +52,7 @@ export function AboutPage() {
             </section>
           </div>
 
-          <section className="rounded-2xl bg-white border border-[#102A56]/10 p-6 sm:p-7">
+          <section className="rounded-xl bg-white border border-[#102A56]/10 p-6 sm:p-7">
             <h2 className="text-xl font-bold text-[#0B1D3A]">
               শিক্ষাদান পদ্ধতি (Teaching Approach)
             </h2>
@@ -61,7 +61,7 @@ export function AboutPage() {
             </p>
           </section>
 
-          <div className="rounded-2xl bg-[#EAF6FF] border border-[#42B9F5]/30 p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="rounded-xl bg-[#EAF6FF] border border-[#42B9F5]/30 p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="space-y-1.5 text-sm text-[#0B1D3A]">
               <p className="flex items-center gap-2 font-medium">
                 <MapPin className="h-4 w-4 text-[#102A56] shrink-0" aria-hidden="true" />
