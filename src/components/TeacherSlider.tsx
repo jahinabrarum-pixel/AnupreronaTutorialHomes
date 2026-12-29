@@ -25,34 +25,39 @@ export function TeacherSlider({ teachers, classes, onSelect }: TeacherSliderProp
   const scrollByAmount = (direction: -1 | 1) => {
     const el = scrollerRef.current;
     if (!el) return;
-    el.scrollBy({ left: direction * Math.max(280, el.clientWidth * 0.7), behavior: 'smooth' });
+    const card = el.querySelector<HTMLElement>('[data-teacher-card]');
+    const distance = card ? card.getBoundingClientRect().width + 20 : el.clientWidth;
+    el.scrollBy({ left: direction * distance, behavior: 'smooth' });
   };
 
   return (
     <div className="relative">
-      <div className="flex items-center justify-end gap-2 mb-4">
-        <button
-          type="button"
-          onClick={() => scrollByAmount(-1)}
-          aria-label="Previous teachers"
-          className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#102A56]/15 bg-white text-[#102A56] hover:bg-[#EAF6FF] transition-colors cursor-pointer"
-        >
-          <ChevronLeft className="h-5 w-5" />
-        </button>
-        <button
-          type="button"
-          onClick={() => scrollByAmount(1)}
-          aria-label="Next teachers"
-          className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#102A56]/15 bg-white text-[#102A56] hover:bg-[#EAF6FF] transition-colors cursor-pointer"
-        >
-          <ChevronRight className="h-5 w-5" />
-        </button>
+      <div className="flex items-center justify-between gap-3 mb-5">
+        <p className="text-sm text-[#102A56]/60">শিক্ষকের বিস্তারিত জানতে কার্ডে চাপ দিন</p>
+        <div className="flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={() => scrollByAmount(-1)}
+            aria-label="Previous teachers"
+            className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#102A56]/12 bg-white text-[#102A56] shadow-sm hover:bg-[#EAF6FF] hover:border-[#42B9F5]/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#42B9F5] transition-colors cursor-pointer"
+          >
+            <ChevronLeft className="h-5 w-5" />
+          </button>
+          <button
+            type="button"
+            onClick={() => scrollByAmount(1)}
+            aria-label="Next teachers"
+            className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#102A56]/12 bg-white text-[#102A56] shadow-sm hover:bg-[#EAF6FF] hover:border-[#42B9F5]/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#42B9F5] transition-colors cursor-pointer"
+          >
+            <ChevronRight className="h-5 w-5" />
+          </button>
+        </div>
       </div>
 
       <div
         ref={scrollerRef}
-        className="flex gap-5 overflow-x-auto pb-4 snap-x snap-mandatory scroll-smooth"
-        style={{ scrollbarWidth: 'thin' }}
+        aria-label="শিক্ষক তালিকা"
+        className="teacher-slider flex gap-5 overflow-x-auto pb-5 snap-x snap-mandatory scroll-smooth"
       >
         {teachers.map((teacher) => {
           const taught = (teacher.classIds || [])
@@ -63,29 +68,33 @@ export function TeacherSlider({ teachers, classes, onSelect }: TeacherSliderProp
           return (
             <button
               key={teacher.id}
+              data-teacher-card
               type="button"
               onClick={() => onSelect(teacher)}
-              className="group text-left snap-start shrink-0 w-[265px] sm:w-[290px] rounded-2xl border border-[#102A56]/10 bg-white overflow-hidden hover:border-[#42B9F5]/60 hover:shadow-md transition-all cursor-pointer"
+              className="group text-left snap-start shrink-0 w-[min(82vw,340px)] sm:w-[290px] rounded-3xl border border-[#102A56]/10 bg-white overflow-hidden shadow-[0_8px_28px_rgba(11,29,58,0.05)] hover:border-[#42B9F5]/60 hover:shadow-[0_16px_38px_rgba(11,29,58,0.12)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#42B9F5] transition-all cursor-pointer"
             >
-              <div className="aspect-4/3 bg-[#EAF6FF] overflow-hidden">
+              <div className="relative aspect-[4/3] bg-[#EAF6FF] overflow-hidden">
                 <SafeImage
                   src={teacher.photoUrl}
                   alt={teacher.name}
                   fallbackLabel={teacher.name}
-                  className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
+                  className="w-full h-full object-cover object-center group-hover:scale-[1.035] transition-transform duration-500"
                 />
+                <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#0B1D3A]/35 to-transparent pointer-events-none" />
               </div>
-              <div className="p-5">
-                <h3 className="text-base font-bold text-[#0B1D3A] leading-snug">{teacher.name}</h3>
-                <p className="mt-1 text-xs text-[#102A56]/65">
-                  {teacher.subject}
-                  {taught ? ` · ${taught}` : ''}
+              <div className="p-5 sm:p-5 min-h-[168px] flex flex-col">
+                <h3 className="text-lg font-bold text-[#0B1D3A] leading-snug line-clamp-1">{teacher.name}</h3>
+                <p className="mt-1.5 text-sm font-medium text-[#24608C] line-clamp-2 min-h-10">
+                  {teacher.subject}{taught ? ` · ${taught}` : ''}
                 </p>
                 {teacher.shortIntro && (
-                  <p className="mt-2.5 text-sm text-[#102A56]/75 line-clamp-2 leading-relaxed">
+                  <p className="mt-3 text-sm text-[#102A56]/70 line-clamp-2 leading-relaxed">
                     {teacher.shortIntro}
                   </p>
                 )}
+                <span className="mt-auto pt-4 inline-flex items-center gap-2 text-sm font-semibold text-[#0B1D3A]">
+                  প্রোফাইল দেখুন <span aria-hidden="true" className="text-[#159BD7]">→</span>
+                </span>
               </div>
             </button>
           );
