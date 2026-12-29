@@ -121,11 +121,12 @@ export function MaterialsPage() {
               key={item.id}
               className="rounded-2xl bg-white border border-[#102A56]/10 overflow-hidden flex flex-col"
             >
-              <div className="aspect-4/3 bg-[#EAF6FF] overflow-hidden">
+              <div className="flex min-h-[220px] max-h-[420px] items-center justify-center overflow-hidden bg-[#EAF6FF] p-2">
                 <SafeImage
                   src={item.coverImageUrl}
                   alt={item.title}
                   fallbackLabel={item.subject}
+                  className="h-auto max-h-[404px] w-full object-contain"
                 />
               </div>
               <div className="p-5 flex-1 flex flex-col">
@@ -135,7 +136,7 @@ export function MaterialsPage() {
                 </p>
                 <h2 className="mt-1.5 text-base font-bold text-[#0B1D3A]">{item.title}</h2>
                 {item.description && (
-                  <p className="mt-1.5 text-sm text-[#102A56]/75 line-clamp-2 flex-1">
+                  <p className="mt-1.5 text-sm leading-relaxed text-[#102A56]/75 line-clamp-3 flex-1">
                     {item.description}
                   </p>
                 )}
