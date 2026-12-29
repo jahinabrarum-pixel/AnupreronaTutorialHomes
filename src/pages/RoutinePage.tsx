@@ -95,14 +95,14 @@ export function RoutinePage() {
       </h2>
 
       {loading ? (
-        <div className="h-64 rounded-2xl bg-white border border-[#102A56]/10 animate-pulse" />
+        <div className="h-64 rounded-xl bg-white border border-[#102A56]/10 animate-pulse" />
       ) : filtered.length === 0 ? (
         <EmptyState
           title={`${selectedClass}-এর জন্য এখনো কোনো রুটিন প্রকাশিত হয়নি`}
           description="অ্যাডমিন ড্যাশবোর্ড থেকে সাপ্তাহিক রুটিন যুক্ত ও প্রকাশ করার পর এখানে দেখা যাবে।"
         />
       ) : (
-        <div className="overflow-x-auto rounded-2xl bg-white border border-[#102A56]/10 shadow-xs">
+        <div className="overflow-x-auto rounded-xl bg-white border border-[#102A56]/10 shadow-xs">
           <table className="w-full text-left text-sm">
             <thead className="bg-[#EAF6FF] text-[#0B1D3A]">
               <tr>
