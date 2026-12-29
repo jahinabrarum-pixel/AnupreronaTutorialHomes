@@ -122,7 +122,7 @@ export function AdminLayout({ title, children }: { title: string; children: Reac
         </button>
       </div>
 
-      <nav aria-label="Admin navigation" className="flex-1 overflow-y-auto px-3 py-4 space-y-0.5">
+      <nav aria-label="Admin navigation" className="flex-1 overflow-y-auto px-3 py-5 space-y-1">
         {SIDEBAR_ITEMS.map(({ to, label, icon: Icon, end }) => (
           <NavLink
             key={to}
@@ -130,9 +130,9 @@ export function AdminLayout({ title, children }: { title: string; children: Reac
             end={end}
             onClick={() => setSidebarOpen(false)}
             className={({ isActive }) =>
-              `font-en flex items-center gap-3 rounded-md px-3 py-2.5 text-xs font-medium transition-colors whitespace-nowrap ${
+              `font-en flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13px] font-medium transition-colors whitespace-nowrap ${
                 isActive
-                  ? 'bg-white/10 text-white border border-white/15'
+                  ? 'bg-white text-[#102A56] shadow-sm border border-white/70'
                   : 'text-white/75 hover:bg-white/5 hover:text-white border border-transparent'
               }`
             }
@@ -165,7 +165,7 @@ export function AdminLayout({ title, children }: { title: string; children: Reac
   return (
     <div className="min-h-screen flex bg-[#F7FAFE]">
       {/* Desktop Sidebar */}
-      <aside className="hidden lg:block w-64 shrink-0 sticky top-0 h-screen">{navContent}</aside>
+      <aside className="hidden lg:block w-[17rem] shrink-0 sticky top-0 h-screen">{navContent}</aside>
 
       {/* Mobile Sidebar */}
       {sidebarOpen && (
@@ -181,7 +181,7 @@ export function AdminLayout({ title, children }: { title: string; children: Reac
 
       {/* Workspace */}
       <div className="flex-1 min-w-0 flex flex-col">
-        <header className="sticky top-0 z-30 h-16 bg-white border-b border-[#102A56]/10 shadow-sm px-4 sm:px-6 flex items-center justify-between gap-4">
+        <header className="sticky top-0 z-30 h-[4.25rem] bg-white/95 backdrop-blur border-b border-[#102A56]/10 shadow-[0_4px_18px_rgba(11,29,58,0.04)] px-4 sm:px-6 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"
@@ -200,7 +200,7 @@ export function AdminLayout({ title, children }: { title: string; children: Reac
           </p>
         </header>
 
-        <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto">{children}</main>
+        <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-[90rem] w-full mx-auto">{children}</main>
       </div>
     </div>
   );
