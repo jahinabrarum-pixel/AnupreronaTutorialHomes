@@ -18,43 +18,44 @@ export function GallerySlider({ items }: GallerySliderProps) {
   }, [items.length, index]);
 
   useEffect(() => {
-    if (!lightboxOpen) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setLightboxOpen(false);
-      if (e.key === 'ArrowRight') setIndex((i) => (i + 1) % items.length);
-      if (e.key === 'ArrowLeft') setIndex((i) => (i - 1 + items.length) % items.length);
+    if (!lightboxOpen || items.length < 1) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setLightboxOpen(false);
+      if (event.key === 'ArrowRight') setIndex((current) => (current + 1) % items.length);
+      if (event.key === 'ArrowLeft') setIndex((current) => (current - 1 + items.length) % items.length);
     };
+    document.body.style.overflow = 'hidden';
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', onKeyDown);
+    };
   }, [lightboxOpen, items.length]);
 
   if (items.length === 0) {
     return (
       <EmptyState
         title="গ্যালারিতে এখনো কোনো ছবি প্রকাশিত হয়নি"
-        description="অ্যাডমিন ড্যাশবোর্ড থেকে অনুমোদিত ছবি আপলোড করলে এখানে স্লাইডার ও লাইটবক্সসহ দেখা যাবে।"
+        description="অ্যাডমিন ড্যাশবোর্ড থেকে অনুমোদিত ছবি প্রকাশ করলে এখানে দেখা যাবে।"
       />
     );
   }
 
   const active = items[index] || items[0];
-  const prev = () => setIndex((i) => (i - 1 + items.length) % items.length);
-  const next = () => setIndex((i) => (i + 1) % items.length);
+  const prev = () => setIndex((current) => (current - 1 + items.length) % items.length);
+  const next = () => setIndex((current) => (current + 1) % items.length);
 
   return (
-    <div className="space-y-4">
+    <section className="w-full" aria-label="প্রতিষ্ঠানের ছবির গ্যালারি">
       <div
-        className="relative aspect-16/9 sm:aspect-21/10 rounded-2xl overflow-hidden bg-[#0B1D3A] border border-[#102A56]/10"
-        onTouchStart={(e) => {
-          touchStartX.current = e.touches[0].clientX;
+        className="group relative isolate aspect-[4/3] overflow-hidden rounded-[1.35rem] bg-[#E8F0F8] shadow-[0_16px_45px_rgba(11,29,58,0.12)] sm:aspect-[16/8.5] sm:rounded-[1.75rem]"
+        onTouchStart={(event) => {
+          touchStartX.current = event.touches[0].clientX;
         }}
-        onTouchEnd={(e) => {
+        onTouchEnd={(event) => {
           if (touchStartX.current === null) return;
-          const delta = e.changedTouches[0].clientX - touchStartX.current;
-          if (Math.abs(delta) > 45) {
-            if (delta < 0) next();
-            else prev();
-          }
+          const delta = event.changedTouches[0].clientX - touchStartX.current;
+          if (Math.abs(delta) > 45) delta < 0 ? next() : prev();
           touchStartX.current = null;
         }}
       >
@@ -62,25 +63,36 @@ export function GallerySlider({ items }: GallerySliderProps) {
           src={active.imageUrl}
           alt={active.title}
           fallbackLabel={active.title}
-          className="w-full h-full object-cover"
+          className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.02]"
         />
-        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0B1D3A]/85 via-[#0B1D3A]/40 to-transparent p-5 sm:p-7 text-white flex items-end justify-between gap-4">
-          <div className="min-w-0">
+        <div className="absolute inset-0 bg-gradient-to-t from-[#06152D]/90 via-[#06152D]/15 to-transparent" />
+
+        <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-4 text-white sm:p-8">
+          <div className="min-w-0 max-w-3xl">
             {active.category && (
-              <p className="text-xs text-[#42B9F5] font-medium mb-1">{active.category}</p>
+              <p className="mb-1.5 font-en text-[10px] font-semibold uppercase tracking-[0.18em] text-[#78D2FF] sm:text-xs">
+                {active.category}
+              </p>
             )}
-            <h3 className="text-lg font-bold leading-snug truncate">{active.title}</h3>
+            <h2 className="text-lg font-bold leading-snug drop-shadow-sm sm:text-2xl md:text-3xl">
+              {active.title}
+            </h2>
             {active.caption && (
-              <p className="text-sm text-white/80 line-clamp-2 mt-0.5">{active.caption}</p>
+              <p className="mt-1.5 line-clamp-2 max-w-2xl text-xs leading-relaxed text-white/85 sm:mt-2 sm:text-sm">
+                {active.caption}
+              </p>
             )}
+            <p className="mt-3 font-en text-[10px] font-medium tracking-wide text-white/65 sm:text-xs">
+              {String(index + 1).padStart(2, '0')} / {String(items.length).padStart(2, '0')}
+            </p>
           </div>
           <button
             type="button"
             onClick={() => setLightboxOpen(true)}
-            aria-label="Open full-screen preview"
-            className="shrink-0 rounded-lg bg-white/15 hover:bg-white/25 p-2.5 text-white backdrop-blur-xs transition-colors cursor-pointer"
+            aria-label="ছবি বড় করে দেখুন"
+            className="mb-0.5 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/25 bg-white/15 text-white shadow-lg backdrop-blur-md transition hover:bg-white/25 sm:h-12 sm:w-12"
           >
-            <Maximize2 className="h-4 w-4" />
+            <Maximize2 className="h-4 w-4 sm:h-5 sm:w-5" />
           </button>
         </div>
 
@@ -89,16 +101,16 @@ export function GallerySlider({ items }: GallerySliderProps) {
             <button
               type="button"
               onClick={prev}
-              aria-label="Previous gallery image"
-              className="absolute left-3 top-1/2 -translate-y-1/2 rounded-full bg-white/90 hover:bg-white p-2 text-[#0B1D3A] shadow cursor-pointer"
+              aria-label="আগের ছবি"
+              className="absolute left-3 top-1/2 inline-flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-white/60 bg-white/90 text-[#0B1D3A] shadow-lg transition hover:scale-105 hover:bg-white sm:left-5 sm:h-11 sm:w-11"
             >
               <ChevronLeft className="h-5 w-5" />
             </button>
             <button
               type="button"
               onClick={next}
-              aria-label="Next gallery image"
-              className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full bg-white/90 hover:bg-white p-2 text-[#0B1D3A] shadow cursor-pointer"
+              aria-label="পরের ছবি"
+              className="absolute right-3 top-1/2 inline-flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-white/60 bg-white/90 text-[#0B1D3A] shadow-lg transition hover:scale-105 hover:bg-white sm:right-5 sm:h-11 sm:w-11"
             >
               <ChevronRight className="h-5 w-5" />
             </button>
@@ -106,83 +118,76 @@ export function GallerySlider({ items }: GallerySliderProps) {
         )}
       </div>
 
-      {/* Indicators & Thumbnails */}
       {items.length > 1 && (
-        <div className="flex items-center gap-3 overflow-x-auto pb-1">
-          {items.map((item, idx) => (
+        <div className="mt-4 flex items-center gap-2.5 overflow-x-auto pb-2 sm:mt-5 sm:gap-3" style={{ scrollbarWidth: 'thin' }}>
+          {items.map((item, itemIndex) => (
             <button
               key={item.id}
               type="button"
-              onClick={() => setIndex(idx)}
-              aria-label={`View image ${idx + 1}: ${item.title}`}
-              className={`relative h-14 w-20 shrink-0 rounded-lg overflow-hidden border-2 transition-all cursor-pointer ${
-                idx === index
-                  ? 'border-[#42B9F5] opacity-100'
+              onClick={() => setIndex(itemIndex)}
+              aria-label={`ছবি ${itemIndex + 1} দেখুন: ${item.title}`}
+              aria-pressed={itemIndex === index}
+              className={`relative h-[4.1rem] w-[5.7rem] shrink-0 overflow-hidden rounded-xl border-2 bg-[#E8F0F8] transition-all sm:h-[5.2rem] sm:w-[7.4rem] ${
+                itemIndex === index
+                  ? 'border-[#42B9F5] shadow-[0_0_0_3px_rgba(66,185,245,0.14)]'
                   : 'border-transparent opacity-65 hover:opacity-100'
               }`}
             >
-              <SafeImage src={item.imageUrl} alt={item.title} />
+              <SafeImage src={item.imageUrl} alt={item.title} className="h-full w-full object-cover" />
             </button>
           ))}
         </div>
       )}
 
-      {/* Fullscreen Lightbox */}
       {lightboxOpen && (
         <div
           role="dialog"
           aria-modal="true"
-          aria-label="Gallery image viewer"
-          className="fixed inset-0 z-50 bg-[#0B1D3A]/95 flex items-center justify-center p-4 sm:p-8"
+          aria-label="পূর্ণ পর্দায় গ্যালারি ছবি"
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-[#061329]/95 p-3 backdrop-blur-sm sm:p-8"
           onClick={() => setLightboxOpen(false)}
         >
           <button
             type="button"
             onClick={() => setLightboxOpen(false)}
-            aria-label="Close lightbox"
-            className="absolute top-4 right-4 rounded-full bg-white/15 p-2.5 text-white hover:bg-white/25 cursor-pointer"
+            aria-label="বন্ধ করুন"
+            className="absolute right-4 top-4 z-10 inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-white/10 text-white transition hover:bg-white/20 sm:right-7 sm:top-7"
           >
-            <X className="h-6 w-6" />
+            <X className="h-5 w-5" />
           </button>
           {items.length > 1 && (
             <>
               <button
                 type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  prev();
-                }}
-                aria-label="Previous photo"
-                className="absolute left-4 top-1/2 -translate-y-1/2 rounded-full bg-white/15 p-3 text-white hover:bg-white/25 cursor-pointer"
+                onClick={(event) => { event.stopPropagation(); prev(); }}
+                aria-label="আগের ছবি"
+                className="absolute left-2 top-1/2 z-10 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/10 text-white transition hover:bg-white/20 sm:left-6 sm:h-12 sm:w-12"
               >
                 <ChevronLeft className="h-6 w-6" />
               </button>
               <button
                 type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  next();
-                }}
-                aria-label="Next photo"
-                className="absolute right-4 top-1/2 -translate-y-1/2 rounded-full bg-white/15 p-3 text-white hover:bg-white/25 cursor-pointer"
+                onClick={(event) => { event.stopPropagation(); next(); }}
+                aria-label="পরের ছবি"
+                className="absolute right-2 top-1/2 z-10 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/10 text-white transition hover:bg-white/20 sm:right-6 sm:h-12 sm:w-12"
               >
                 <ChevronRight className="h-6 w-6" />
               </button>
             </>
           )}
-          <div className="max-w-5xl w-full text-center" onClick={(e) => e.stopPropagation()}>
-            <div className="max-h-[75vh] overflow-hidden rounded-xl inline-block">
+          <div className="w-full max-w-6xl text-center" onClick={(event) => event.stopPropagation()}>
+            <div className="flex max-h-[78vh] items-center justify-center">
               <SafeImage
                 src={active.imageUrl}
                 alt={active.title}
-                className="max-h-[75vh] w-auto object-contain mx-auto"
+                className="max-h-[78vh] w-auto max-w-full rounded-xl object-contain shadow-2xl"
               />
             </div>
-            <p className="mt-4 text-white font-semibold">{active.title}</p>
-            {active.caption && <p className="mt-1 text-sm text-white/75">{active.caption}</p>}
+            <p className="mt-4 text-base font-semibold text-white sm:text-lg">{active.title}</p>
+            {active.caption && <p className="mx-auto mt-1 max-w-2xl text-sm text-white/65">{active.caption}</p>}
           </div>
         </div>
       )}
-    </div>
+    </section>
   );
 }
