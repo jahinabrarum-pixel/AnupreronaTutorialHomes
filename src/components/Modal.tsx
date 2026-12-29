@@ -42,7 +42,7 @@ export function Modal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[#0B1D3A]/60 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-6 bg-[#0B1D3A]/65 backdrop-blur-xs"
       role="dialog"
       aria-modal="true"
       aria-label={title}
@@ -51,9 +51,9 @@ export function Modal({
       }}
     >
       <div
-        className={`relative w-full ${SIZE_CLASSES[size]} max-h-[90vh] flex flex-col rounded-2xl bg-white shadow-2xl border border-[#102A56]/10 overflow-hidden`}
+        className={`relative w-full ${SIZE_CLASSES[size]} max-h-[min(90dvh,900px)] flex flex-col rounded-[24px] sm:rounded-3xl bg-white shadow-2xl border border-[#102A56]/10 overflow-hidden`}
       >
-        <div className="flex items-start justify-between gap-4 border-b border-[#102A56]/10 px-6 py-4 bg-white">
+        <div className="flex items-start justify-between gap-4 border-b border-[#102A56]/10 px-4 sm:px-6 py-4 sm:py-5 bg-white">
           <div className="min-w-0">
             <h2 className="text-lg font-bold text-[#0B1D3A] leading-snug">{title}</h2>
             {subtitle && (
@@ -69,7 +69,7 @@ export function Modal({
             <X className="h-5 w-5" />
           </button>
         </div>
-        <div className="overflow-y-auto px-6 py-5 flex-1">{children}</div>
+        <div className="overflow-y-auto overscroll-contain px-4 sm:px-6 py-5 sm:py-6 flex-1">{children}</div>
       </div>
     </div>
   );
