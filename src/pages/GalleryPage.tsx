@@ -33,7 +33,7 @@ export function GalleryPage() {
       </div>
 
       {loading ? (
-        <div className="aspect-16/9 rounded-2xl bg-white border border-[#102A56]/10 animate-pulse" />
+        <div className="aspect-16/9 rounded-xl bg-white border border-[#102A56]/10 animate-pulse" />
       ) : (
         <>
           <GallerySlider items={items} />
@@ -42,7 +42,7 @@ export function GalleryPage() {
               {items.map((item) => (
                 <figure
                   key={item.id}
-                  className="rounded-2xl bg-white border border-[#102A56]/10 overflow-hidden"
+                  className="rounded-xl bg-white border border-[#102A56]/10 overflow-hidden"
                 >
                   <div className="aspect-4/3 overflow-hidden bg-[#EAF6FF]">
                     <SafeImage src={item.imageUrl} alt={item.title} fallbackLabel={item.title} />
