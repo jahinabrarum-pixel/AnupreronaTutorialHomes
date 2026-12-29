@@ -37,7 +37,7 @@ export function TeachersPage() {
       </div>
 
       {loading ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-5 sm:p-6">
           {[1, 2, 3].map((i) => (
             <div key={i} className="h-80 rounded-3xl bg-white border border-[#102A56]/10 shadow-sm animate-pulse" />
           ))}
@@ -58,9 +58,9 @@ export function TeachersPage() {
                 key={teacher.id}
                 type="button"
                 onClick={() => setSelected(teacher)}
-                className="group text-left rounded-3xl bg-white border border-[#102A56]/10 overflow-hidden shadow-[0_8px_28px_rgba(11,29,58,0.05)] hover:border-[#42B9F5]/60 hover:shadow-[0_16px_38px_rgba(11,29,58,0.12)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#42B9F5] transition-all cursor-pointer"
+                className="group text-left rounded-xl bg-white border border-[#102A56]/10 overflow-hidden shadow-sm hover:border-[#42B9F5]/70 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#42B9F5] transition-all cursor-pointer"
               >
-                <div className="aspect-[4/3] bg-[#EAF6FF] overflow-hidden">
+                <div className="aspect-[5/4] bg-[#EAF6FF] overflow-hidden">
                   <SafeImage
                     src={teacher.photoUrl}
                     alt={teacher.name}
