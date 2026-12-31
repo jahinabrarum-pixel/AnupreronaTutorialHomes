@@ -5,6 +5,7 @@ import { useAuth } from '../firebase/auth';
 import { useSite } from '../firebase/useSite';
 import { buildWhatsAppUrl, isMediaRef, sanitizeUrl } from '../utils/validation';
 import { SafeImage } from './SafeImage';
+import { CinematicIntro } from './CinematicIntro';
 
 const PRIMARY_NAV = [
   { to: '/classes', label: 'Classes' },
@@ -55,6 +56,8 @@ export function PublicLayout({ children }: { children: ReactNode }) {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F7FAFE] text-[#102A56]">
+      <CinematicIntro logoUrl={settings.logoUrl} brandName={settings.englishName} />
+
       {/* Sticky Single-Row 3-Zone Header */}
       <header className="no-print sticky top-0 z-40 h-[68px] bg-white/95 backdrop-blur-xl border-b border-[#102A56]/[0.07] shadow-[0_4px_24px_rgba(11,29,58,0.045)]">
         <div className="mx-auto flex h-full max-w-6xl items-center justify-between gap-8 px-4 sm:px-6 lg:px-8">
