@@ -102,6 +102,12 @@ export function ResultsPage() {
         </h2>
         {loading ? (
           <div className="h-44 rounded-2xl bg-white border border-[#102A56]/10 animate-pulse" />
+        ) : loadError ? (
+          <EmptyState
+            title="ফলাফলের তথ্য লোড করা যায়নি"
+            description="ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।"
+            action={<button type="button" onClick={() => window.location.reload()} className="rounded-lg bg-[#102A56] px-4 py-2.5 text-sm font-semibold text-white">আবার চেষ্টা করুন</button>}
+          />
         ) : results.length === 0 ? (
           <EmptyState
             title="এখনো কোনো পাবলিক ফলাফল প্রকাশিত হয়নি"
