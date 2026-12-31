@@ -13,13 +13,17 @@ export function MaterialsPage() {
   const [categoryFilter, setCategoryFilter] = useState<string>('All');
   const [queryText, setQueryText] = useState('');
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
 
   useEffect(() => {
     let active = true;
     listMaterials(true).then((data) => {
       if (!active) return;
       setMaterials(data);
-      setLoading(false);
+    }).catch(() => {
+      if (active) setLoadError(true);
+    }).finally(() => {
+      if (active) setLoading(false);
     });
     return () => {
       active = false;
@@ -109,6 +113,8 @@ export function MaterialsPage() {
             <div key={i} className="h-72 rounded-2xl bg-white border border-[#102A56]/10 animate-pulse" />
           ))}
         </div>
+      ) : loadError ? (
+        <EmptyState title="স্টাডি ম্যাটেরিয়ালস লোড করা যায়নি" description="ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।" action={<button type="button" onClick={() => window.location.reload()} className="rounded-lg bg-[#102A56] px-4 py-2.5 text-sm font-semibold text-white">আবার চেষ্টা করুন</button>} />
       ) : filtered.length === 0 ? (
         <EmptyState
           title="কোনো স্টাডি ম্যাটেরিয়ালস পাওয়া যায়নি"
