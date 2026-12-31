@@ -45,7 +45,7 @@ export function CinematicIntro({ logoUrl, brandName = 'Anuprerona' }: CinematicI
       aria-label="Anuprerona introduction"
       aria-modal="true"
       role="dialog"
-      className={`anu-intro fixed inset-0 z-[100] flex min-h-[100svh] items-center justify-center overflow-hidden bg-[#050608] px-6 text-white ${closing ? 'anu-intro--closing' : ''}`}
+      className={`anu-intro fixed inset-0 z-[100] flex min-h-[100svh] items-center justify-center overflow-hidden bg-[#F7FAFE] px-6 text-[#102A56] ${closing ? 'anu-intro--closing' : ''}`}
     >
       <style>{`
         .anu-intro { isolation: isolate; }
@@ -54,7 +54,7 @@ export function CinematicIntro({ logoUrl, brandName = 'Anuprerona' }: CinematicI
           position: absolute;
           inset: 0;
           z-index: -1;
-          background: radial-gradient(ellipse at 50% 44%, rgba(255,255,255,.075), transparent 48%);
+          background: radial-gradient(ellipse at 50% 44%, rgba(66,185,245,.10), transparent 52%);
           opacity: 0;
           animation: anu-atmosphere 1.4s ease-out .15s forwards;
         }
@@ -86,25 +86,25 @@ export function CinematicIntro({ logoUrl, brandName = 'Anuprerona' }: CinematicI
       `}</style>
 
       <div className="anu-intro__content w-full max-w-3xl">
-        <div className="anu-intro__logo mb-7 h-20 w-20 overflow-hidden rounded-full bg-white p-1 shadow-[0_0_0_1px_rgba(255,255,255,.16)] sm:mb-9 sm:h-24 sm:w-24">
+        <div className="anu-intro__logo mb-7 h-20 w-20 overflow-hidden rounded-2xl border border-[#102A56]/10 bg-white p-1 shadow-[0_12px_36px_rgba(16,42,86,.10)] sm:mb-9 sm:h-24 sm:w-24">
           <SafeImage
             src={logoUrl || '/favicon.png'}
             alt={brandName + ' logo'}
             loading="eager"
-            className="h-full w-full rounded-full object-contain"
+            className="h-full w-full rounded-xl object-contain"
           />
         </div>
-        <h1 className="anu-intro__name font-en text-center text-[clamp(2.25rem,9vw,6.6rem)] font-semibold leading-none tracking-[.075em] text-[#F5F5F2]">
+        <h1 className="anu-intro__name font-en text-center text-[clamp(2.25rem,9vw,6.6rem)] font-semibold leading-none tracking-[.075em] text-[#0B1D3A]">
           ANUPRERONA
         </h1>
-        <div className="anu-intro__line mt-7 h-px w-24 bg-white/55 sm:mt-9 sm:w-32" />
-        <p className="anu-intro__tagline mt-5 font-en text-[10px] font-medium uppercase tracking-[.2em] text-white/65 sm:text-xs sm:tracking-[.28em]">
+        <div className="anu-intro__line mt-7 h-px w-24 bg-[#42B9F5] sm:mt-9 sm:w-32" />
+        <p className="anu-intro__tagline mt-5 font-en text-[10px] font-medium uppercase tracking-[.2em] text-[#102A56]/65 sm:text-xs sm:tracking-[.28em]">
           Inspiring Minds, Shaping Futures.
         </p>
         <button
           type="button"
           onClick={skipIntro}
-          className="anu-intro__skip mt-14 rounded-full border border-white/25 px-5 py-2.5 font-en text-[11px] font-medium tracking-[.12em] text-white/75 transition-colors hover:border-white/60 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+          className="anu-intro__skip mt-14 rounded-full border border-[#102A56]/15 bg-white/70 px-5 py-2.5 font-en text-[11px] font-medium tracking-[.12em] text-[#102A56]/70 shadow-sm transition-colors hover:border-[#42B9F5]/60 hover:bg-white hover:text-[#0B1D3A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#42B9F5]"
         >
           SKIP INTRO <span aria-hidden="true" className="ml-2">→</span>
         </button>
