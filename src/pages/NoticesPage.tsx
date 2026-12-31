@@ -11,13 +11,17 @@ export function NoticesPage() {
   const [category, setCategory] = useState<string>('All');
   const [queryText, setQueryText] = useState('');
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
 
   useEffect(() => {
     let active = true;
     listNotices(true).then((data) => {
       if (!active) return;
       setNotices(data);
-      setLoading(false);
+    }).catch(() => {
+      if (active) setLoadError(true);
+    }).finally(() => {
+      if (active) setLoading(false);
     });
     return () => {
       active = false;
@@ -86,6 +90,8 @@ export function NoticesPage() {
             <div key={i} className="h-32 rounded-2xl bg-white border border-[#102A56]/10 animate-pulse" />
           ))}
         </div>
+      ) : loadError ? (
+        <EmptyState title="নোটিশ লোড করা যায়নি" description="ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।" action={<button type="button" onClick={() => window.location.reload()} className="rounded-lg bg-[#102A56] px-4 py-2.5 text-sm font-semibold text-white">আবার চেষ্টা করুন</button>} />
       ) : filtered.length === 0 ? (
         <EmptyState title={NOTICE_EMPTY_TEXT} />
       ) : (
