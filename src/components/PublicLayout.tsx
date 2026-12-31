@@ -179,7 +179,7 @@ export function PublicLayout({ children }: { children: ReactNode }) {
       )}
 
       {/* Main Content */}
-      <main className="flex-1">{children}</main>
+      <main key={location.pathname} className="anu-page-transition flex-1">{children}</main>
 
       {/* Footer */}
       <footer className="no-print bg-[#0B1D3A] text-white mt-16">
