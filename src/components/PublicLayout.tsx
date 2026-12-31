@@ -70,6 +70,9 @@ export function PublicLayout({ children }: { children: ReactNode }) {
     setMeta('meta[name="description"]', 'name=description', meta.description);
     setMeta('meta[property="og:title"]', 'property=og:title', meta.title);
     setMeta('meta[property="og:description"]', 'property=og:description', meta.description);
+    setMeta('meta[property="og:url"]', 'property=og:url', new URL(location.pathname, window.location.origin).toString());
+    setMeta('meta[name="twitter:title"]', 'name=twitter:title', meta.title);
+    setMeta('meta[name="twitter:description"]', 'name=twitter:description', meta.description);
     let canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
     if (!canonical) {
       canonical = document.createElement('link');
