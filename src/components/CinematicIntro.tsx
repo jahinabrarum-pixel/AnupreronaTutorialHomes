@@ -33,11 +33,6 @@ export function CinematicIntro({ logoUrl, brandName = 'Anuprerona' }: CinematicI
     };
   }, [visible]);
 
-  const skipIntro = () => {
-    setClosing(true);
-    window.setTimeout(() => setVisible(false), 650);
-  };
-
   if (!visible) return null;
 
   return (
@@ -71,7 +66,6 @@ export function CinematicIntro({ logoUrl, brandName = 'Anuprerona' }: CinematicI
         }
         .anu-intro__line { transform:scaleX(0); transform-origin:center; animation:anu-line-in .7s ease 1.75s forwards; }
         .anu-intro__tagline { opacity:0; transform:translateY(7px); animation:anu-copy-in .7s ease 1.95s forwards; }
-        .anu-intro__skip { opacity:0; animation:anu-copy-in .6s ease 2.25s forwards; }
         .anu-intro--closing { animation:anu-exit .7s cubic-bezier(.7,0,.2,1) forwards; pointer-events:none; }
         @keyframes anu-atmosphere { to { opacity:1; } }
         @keyframes anu-logo-in { to { opacity:1; transform:translateY(0) scale(1); } }
@@ -80,7 +74,7 @@ export function CinematicIntro({ logoUrl, brandName = 'Anuprerona' }: CinematicI
         @keyframes anu-copy-in { to { opacity:1; transform:translateY(0); } }
         @keyframes anu-exit { to { opacity:0; transform:scale(1.025); visibility:hidden; } }
         @media (prefers-reduced-motion: reduce) {
-          .anu-intro::before,.anu-intro__logo,.anu-intro__name,.anu-intro__line,.anu-intro__tagline,.anu-intro__skip { animation:none; opacity:1; transform:none; clip-path:none; }
+          .anu-intro::before,.anu-intro__logo,.anu-intro__name,.anu-intro__line,.anu-intro__tagline { animation:none; opacity:1; transform:none; clip-path:none; }
           .anu-intro--closing { animation:none; opacity:0; }
         }
       `}</style>
@@ -101,13 +95,6 @@ export function CinematicIntro({ logoUrl, brandName = 'Anuprerona' }: CinematicI
         <p className="anu-intro__tagline mt-5 font-en text-[10px] font-medium uppercase tracking-[.2em] text-[#102A56]/65 sm:text-xs sm:tracking-[.28em]">
           Inspiring Minds, Shaping Futures.
         </p>
-        <button
-          type="button"
-          onClick={skipIntro}
-          className="anu-intro__skip mt-14 rounded-full border border-[#102A56]/15 bg-white/70 px-5 py-2.5 font-en text-[11px] font-medium tracking-[.12em] text-[#102A56]/70 shadow-sm transition-colors hover:border-[#42B9F5]/60 hover:bg-white hover:text-[#0B1D3A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#42B9F5]"
-        >
-          SKIP INTRO <span aria-hidden="true" className="ml-2">→</span>
-        </button>
       </div>
     </section>
   );
