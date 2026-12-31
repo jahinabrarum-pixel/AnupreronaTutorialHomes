@@ -38,6 +38,48 @@ export function PublicLayout({ children }: { children: ReactNode }) {
   const location = useLocation();
 
   useEffect(() => {
+    const pageMeta: Record<string, { title: string; description: string }> = {
+      '/': { title: 'Anuprerona Tutorial Homes | অনুপ্রেরণা টিউটোরিয়াল হোমস', description: 'ষষ্ঠ থেকে দশম শ্রেণির শিক্ষার্থীদের মানসম্মত শিক্ষা ও সঠিক দিকনির্দেশনার নির্ভরযোগ্য শিক্ষাঙ্গন।' },
+      '/about': { title: 'আমাদের সম্পর্কে | Anuprerona Tutorial Homes', description: 'অনুপ্রেরণা টিউটোরিয়াল হোমসের পরিচিতি, লক্ষ্য, উদ্দেশ্য ও শিক্ষাদর্শন সম্পর্কে জানুন।' },
+      '/classes': { title: 'শ্রেণিসমূহ | Anuprerona Tutorial Homes', description: 'ষষ্ঠ থেকে দশম শ্রেণির একাডেমিক তথ্য ও শ্রেণিভিত্তিক শিক্ষার বিবরণ দেখুন।' },
+      '/teachers': { title: 'শিক্ষকমণ্ডলী | Anuprerona Tutorial Homes', description: 'অনুপ্রেরণা টিউটোরিয়াল হোমসের শিক্ষকমণ্ডলী ও তাঁদের পরিচিতি দেখুন।' },
+      '/routine': { title: 'ক্লাস রুটিন | Anuprerona Tutorial Homes', description: 'শ্রেণিভিত্তিক সাপ্তাহিক ক্লাস রুটিন দেখুন, প্রিন্ট করুন অথবা PDF ডাউনলোড করুন।' },
+      '/results': { title: 'পরীক্ষা ও ফলাফল | Anuprerona Tutorial Homes', description: 'পরীক্ষার ঘোষণা এবং অনুমোদিত পাবলিক ফলাফল নথি দেখুন।' },
+      '/notices': { title: 'নোটিশ বোর্ড | Anuprerona Tutorial Homes', description: 'ভর্তি, পরীক্ষা, ক্লাস ও প্রতিষ্ঠানের সর্বশেষ বিজ্ঞপ্তি দেখুন।' },
+      '/materials': { title: 'স্টাডি ম্যাটেরিয়ালস | Anuprerona Tutorial Homes', description: 'ষষ্ঠ থেকে দশম শ্রেণির প্রকাশিত নোট, সাজেশন ও শিক্ষাসামগ্রী খুঁজুন।' },
+      '/gallery': { title: 'গ্যালারি | Anuprerona Tutorial Homes', description: 'অনুপ্রেরণা টিউটোরিয়াল হোমসের শিক্ষাকার্যক্রম ও আয়োজনের ছবিগুলো দেখুন।' },
+      '/admission': { title: 'ভর্তি অনুসন্ধান | Anuprerona Tutorial Homes', description: 'অনুপ্রেরণা টিউটোরিয়াল হোমসে ভর্তি সংক্রান্ত তথ্য ও অনুসন্ধান পাঠান।' },
+      '/contact': { title: 'যোগাযোগ | Anuprerona Tutorial Homes', description: 'অনুপ্রেরণা টিউটোরিয়াল হোমসের ঠিকানা ও যোগাযোগের তথ্য দেখুন।' },
+      '/faq': { title: 'সাধারণ প্রশ্ন | Anuprerona Tutorial Homes', description: 'ভর্তি, ক্লাস ও শিক্ষা কার্যক্রম সম্পর্কে সাধারণ প্রশ্নের উত্তর দেখুন।' },
+    };
+    const meta = pageMeta[location.pathname] || {
+      title: settings.englishName || 'Anuprerona Tutorial Homes',
+      description: 'অনুপ্রেরণা টিউটোরিয়াল হোমসের অফিসিয়াল ওয়েবসাইট।',
+    };
+    document.title = meta.title;
+    const setMeta = (selector: string, key: string, value: string) => {
+      let element = document.head.querySelector<HTMLMetaElement>(selector);
+      if (!element) {
+        element = document.createElement('meta');
+        const [attribute, content] = key.split('=');
+        element.setAttribute(attribute, content);
+        document.head.appendChild(element);
+      }
+      element.setAttribute('content', value);
+    };
+    setMeta('meta[name="description"]', 'name=description', meta.description);
+    setMeta('meta[property="og:title"]', 'property=og:title', meta.title);
+    setMeta('meta[property="og:description"]', 'property=og:description', meta.description);
+    let canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = document.createElement('link');
+      canonical.rel = 'canonical';
+      document.head.appendChild(canonical);
+    }
+    canonical.href = new URL(location.pathname, window.location.origin).toString();
+  }, [location.pathname, settings.englishName]);
+
+  useEffect(() => {
     setMenuOpen(false);
     window.scrollTo({ top: 0, behavior: 'auto' });
   }, [location.pathname]);
