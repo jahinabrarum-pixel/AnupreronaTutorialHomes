@@ -105,3 +105,29 @@
   }
   .print-only { display: block !important; }
 }
+
+
+/* Premium, restrained motion system — visual-only; content and layout stay intact. */
+@keyframes anu-page-enter {
+  from { opacity: 0; transform: translate3d(0, 10px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+.anu-page-transition {
+  animation: anu-page-enter 520ms cubic-bezier(.22, 1, .36, 1) both;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  button, a, [role="button"] {
+    transition-property: color, background-color, border-color, box-shadow, opacity, transform;
+    transition-duration: 220ms;
+    transition-timing-function: cubic-bezier(.2, .7, .2, 1);
+  }
+  button:not(:disabled):active, [role="button"]:active {
+    transform: scale(.985);
+  }
+  header a, footer a {
+    transition-duration: 200ms;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .anu-page-transition { animation: none !important; }
+}
