@@ -52,14 +52,14 @@ export function HomePage() {
   useEffect(() => {
     let active = true;
     Promise.all([
-      listClasses(true),
-      listTeachers(true),
-      listNotices(true),
-      listExams(true),
-      listGallery(true),
-      listTestimonials(true),
-      listRoutines(true),
-      listMaterials(true),
+      listClasses(true).catch(() => []),
+      listTeachers(true).catch(() => []),
+      listNotices(true).catch(() => []),
+      listExams(true).catch(() => []),
+      listGallery(true).catch(() => []),
+      listTestimonials(true).catch(() => []),
+      listRoutines(true).catch(() => []),
+      listMaterials(true).catch(() => []),
     ]).then(([c, t, n, e, g, ts, r, m]) => {
       if (!active) return;
       setClasses(c);
