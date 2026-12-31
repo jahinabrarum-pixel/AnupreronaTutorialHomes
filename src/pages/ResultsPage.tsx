@@ -9,6 +9,7 @@ export function ResultsPage() {
   const [exams, setExams] = useState<ExamAnnouncement[]>([]);
   const [results, setResults] = useState<ResultDocument[]>([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -16,7 +17,10 @@ export function ResultsPage() {
       if (!active) return;
       setExams(e);
       setResults(r);
-      setLoading(false);
+    }).catch(() => {
+      if (active) setLoadError(true);
+    }).finally(() => {
+      if (active) setLoading(false);
     });
     return () => {
       active = false;
@@ -50,6 +54,8 @@ export function ResultsPage() {
         <h2 className="text-2xl font-bold text-[#0B1D3A] mb-5">পরীক্ষার ঘোষণা (Exam Updates)</h2>
         {loading ? (
           <div className="h-44 rounded-2xl bg-white border border-[#102A56]/10 animate-pulse" />
+        ) : loadError ? (
+          <EmptyState title="পরীক্ষার তথ্য লোড করা যায়নি" description="ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।" action={<button type="button" onClick={() => window.location.reload()} className="rounded-lg bg-[#102A56] px-4 py-2.5 text-sm font-semibold text-white">আবার চেষ্টা করুন</button>} />
         ) : exams.length === 0 ? (
           <EmptyState
             title="বর্তমানে কোনো নতুন পরীক্ষার ঘোষণা নেই"
