@@ -64,17 +64,13 @@ export function CinematicIntro({ logoUrl, brandName = 'Anuprerona' }: CinematicI
           clip-path:inset(0 50% 0 50%);
           animation:anu-wordmark-in 1.15s cubic-bezier(.2,.7,.2,1) .85s forwards;
         }
-        .anu-intro__line { transform:scaleX(0); transform-origin:center; animation:anu-line-in .7s ease 1.75s forwards; }
-        .anu-intro__tagline { opacity:0; transform:translateY(7px); animation:anu-copy-in .7s ease 1.95s forwards; }
         .anu-intro--closing { animation:anu-exit .7s cubic-bezier(.7,0,.2,1) forwards; pointer-events:none; }
         @keyframes anu-atmosphere { to { opacity:1; } }
         @keyframes anu-logo-in { to { opacity:1; transform:translateY(0) scale(1); } }
         @keyframes anu-wordmark-in { to { opacity:1; clip-path:inset(0 0 0 0); } }
-        @keyframes anu-line-in { to { transform:scaleX(1); } }
-        @keyframes anu-copy-in { to { opacity:1; transform:translateY(0); } }
         @keyframes anu-exit { to { opacity:0; transform:scale(1.025); visibility:hidden; } }
         @media (prefers-reduced-motion: reduce) {
-          .anu-intro::before,.anu-intro__logo,.anu-intro__name,.anu-intro__line,.anu-intro__tagline { animation:none; opacity:1; transform:none; clip-path:none; }
+          .anu-intro::before,.anu-intro__logo,.anu-intro__name { animation:none; opacity:1; transform:none; clip-path:none; }
           .anu-intro--closing { animation:none; opacity:0; }
         }
       `}</style>
@@ -91,10 +87,6 @@ export function CinematicIntro({ logoUrl, brandName = 'Anuprerona' }: CinematicI
         <h1 className="anu-intro__name font-en text-center text-[clamp(2.25rem,9vw,6.6rem)] font-semibold leading-none tracking-[.075em] text-[#0B1D3A]">
           ANUPRERONA
         </h1>
-        <div className="anu-intro__line mt-7 h-px w-24 bg-[#42B9F5] sm:mt-9 sm:w-32" />
-        <p className="anu-intro__tagline mt-5 font-en text-[10px] font-medium uppercase tracking-[.2em] text-[#102A56]/65 sm:text-xs sm:tracking-[.28em]">
-          Inspiring Minds, Shaping Futures.
-        </p>
       </div>
     </section>
   );
